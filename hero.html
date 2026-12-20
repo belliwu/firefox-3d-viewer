@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (ff_hero)</title>
-    <script type="module" crossorigin src="./assets/hero-v8aoyrAS.js"></script>
+    <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
+    <script type="module" crossorigin src="./assets/hero-CBiSgMax.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/env-BQ7G4wuw.js">
-    <link rel="stylesheet" crossorigin href="./assets/hero-QHInLyb1.css">
+    <link rel="modulepreload" crossorigin href="./assets/env-Cetp0kav.js">
+    <link rel="stylesheet" crossorigin href="./assets/hero-Cxv8d3YR.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -17,7 +17,7 @@
       <!-- 左上角標題與即時統計 -->
       <header class="hud-title">
         <h1>MIG-31 <span>Firefox</span></h1>
-        <p class="subtitle">實機版 (ff_hero) · 3D PBR 外觀驗證器 · Godot 4 管線預檢</p>
+        <p class="subtitle">實機版 (FF_Hero) · 3D PBR 外觀驗證器 · Godot 4 管線預檢</p>
         <div id="stats-badge" class="stats-badge">載入模型中…</div>
       </header>
       <!-- 左下角快速視角列 -->
@@ -30,22 +30,33 @@
         <button data-view="front">前視 FRONT</button>
         <button data-view="rear">後視 REAR</button>
       </nav>
-      <!-- 右側抽屜式可隱藏控制面板 -->
+      <!-- 右側抽屜式可隱藏控制面板（左緣直向書籤 Tabs） -->
       <aside id="control-panel" class="panel" aria-label="控制面板">
-        <button id="panel-toggle" class="panel-edge-handle" title="收合右側控制面板" aria-expanded="true">
-          <span class="handle-arrow">›</span>
-          <span class="handle-label">控制</span>
-        </button>
+        <nav class="panel-edge-rail" role="tablist" aria-orientation="vertical" aria-label="功能分頁書籤">
+          <button id="panel-toggle" class="panel-toggle-btn" title="收合右側控制面板" aria-expanded="true">
+            <span class="handle-arrow">›</span>
+          </button>
+          <button type="button" role="tab" data-tab="rig" data-title="基本飛行" class="edge-tab tab-btn active" aria-selected="true">
+            基本飛行
+          </button>
+          <button type="button" role="tab" data-tab="scene" data-title="場景氛圍" class="edge-tab tab-btn" aria-selected="false">
+            場景氛圍
+          </button>
+          <button type="button" role="tab" data-tab="route" data-title="地圖路由" class="edge-tab tab-btn" aria-selected="false">
+            地圖路由
+          </button>
+          <button type="button" role="tab" data-tab="inspect" data-title="技術檢視" class="edge-tab tab-btn" aria-selected="false">
+            技術檢視
+          </button>
+          <button type="button" role="tab" data-tab="overlay" data-title="疊圖對照" class="edge-tab tab-btn" aria-selected="false">
+            疊圖對照
+          </button>
+        </nav>
         <div class="panel-header">
           <span class="panel-title">控制面板</span>
-          <button data-tab="rig" class="tab-btn header-tab active">可動機構</button>
+          <span id="panel-active-title" class="panel-active-badge">基本飛行</span>
         </div>
         <div class="panel-body">
-          <div class="tabs">
-            <button data-tab="scene" class="tab-btn">場景氛圍</button>
-            <button data-tab="overlay" class="tab-btn">疊圖對照</button>
-            <button data-tab="inspect" class="tab-btn">技術檢視</button>
-          </div>
           <!-- 分頁 1：可動機構 -->
           <section data-pane="rig" class="pane active">
             <div class="propulsion-box">
@@ -100,6 +111,10 @@
               <label class="slider-row">
                 <span>音效音量 <strong id="val-volume">72%</strong></span>
                 <input id="ctrl-volume" type="range" min="0" max="100" value="72" step="1" />
+              </label>
+              <label class="slider-row" title="調整離開地面爬升至高空巡弋的飛行時間（預設 1 分 30 秒）">
+                <span><span class="label-text">離地爬升時間 <em class="en-label">Climb</em></span> <strong id="val-climb-time">1分30秒</strong></span>
+                <input id="ctrl-climb-time" type="range" min="10" max="180" value="90" step="5" />
               </label>
             </div>
             <div class="toggle-row">
@@ -199,12 +214,21 @@
 
           <!-- 分頁 4：場景氛圍與運鏡 -->
           <section data-pane="scene" class="pane">
-            <label class="select-row">
-              <span>環境氛圍</span>
+            <label class="select-row" title="可用右側數字鍵 Num1~3 快速切換，方向鍵保留給飛機飛行控制">
+              <span>環境氛圍 <em class="en-label">Num1-3</em></span>
               <select id="ctrl-env">
-                <option value="studio" selected>深色攝影棚</option>
-                <option value="hangar">冷冽機庫</option>
-                <option value="altitude">高空巡弋</option>
+                <option value="studio" selected>1. 深色攝影棚</option>
+                <option value="hangar">2. 冷冽機庫</option>
+                <option value="altitude" disabled>3. 高空巡弋（需先起飛離地）</option>
+              </select>
+            </label>
+            <label id="cloud-theme-row" class="select-row" title="可用右側數字鍵 Num1~4 快速切換">
+              <span>高空雲層主題 <em class="en-label">Num1-4</em></span>
+              <select id="ctrl-cloud-theme">
+                <option value="altitude" selected>1. 高空立體積雲（經典）</option>
+                <option value="thule">2. 格陵蘭 Thule 厚雲</option>
+                <option value="arctic">3. 北極極地雲海</option>
+                <option value="pacific">4. 北太平洋晴空雲海</option>
               </select>
             </label>
             <div class="toggle-row">
@@ -223,6 +247,43 @@
               <span>曝光亮度 <strong id="val-exposure">1.15</strong></span>
               <input id="ctrl-exposure" type="range" min="0.4" max="2.4" value="1.15" step="0.05" />
             </label>
+          </section>
+
+          <!-- 分頁 5：地圖路由與空戰預備 -->
+          <section data-pane="route" class="pane">
+            <label class="select-row" title="可用右側數字鍵 Num1~4 快速切換戰區">
+              <span>作戰戰區 <em class="en-label">Num1-4</em></span>
+              <select id="ctrl-theater">
+                <option value="thule" selected>1. 格陵蘭 Thule 基地</option>
+                <option value="bilyarsk">2. 蘇聯 Bilyarsk 基地</option>
+                <option value="arctic">3. 北極冰原航線</option>
+                <option value="pacific">4. 北太平洋雲海</option>
+              </select>
+            </label>
+            <p id="route-subtitle" class="hint">極地雪山峽谷穿雲 · 攔截突圍（真實極地座標）</p>
+            <div class="route-map-wrap">
+              <div class="route-map-toolbar">
+                <button type="button" id="btn-layer-sat" class="map-layer-btn active">真實衛星</button>
+                <button type="button" id="btn-layer-dark" class="map-layer-btn">深色地形</button>
+                <button type="button" id="btn-map-fit" class="map-layer-btn" title="縮放至完整戰區航線">全覽</button>
+              </div>
+              <div id="route-map" aria-label="真實戰術衛星地圖"></div>
+            </div>
+            <div class="route-coord-bar">
+              <span>GPS 座標</span>
+              <strong id="route-coord">76.53°N, 68.70°W</strong>
+            </div>
+            <div class="route-metrics">
+              <span>航向 <strong id="route-hdg">045°</strong></span>
+              <span>剩餘 <strong id="route-dist">1,480 km</strong></span>
+              <span>ETA <strong id="route-eta">--</strong></span>
+            </div>
+            <div class="route-action-row">
+              <button type="button" id="btn-route-clouds" class="btn-secondary" disabled title="需先起飛離地才可套用高空戰區雲層">套用戰區雲層</button>
+              <button type="button" id="btn-route-cruise" class="btn-secondary accent">啟動航線巡航</button>
+            </div>
+            <div id="route-waypoints" class="waypoint-list" role="list" aria-label="航點清單"></div>
+            <p class="hint">此分頁專注於航線導航與真實衛星地理路由；敵機與防空雷達搜索將獨立於「雷達搜索」分頁。</p>
           </section>
         </div>
       </aside>
