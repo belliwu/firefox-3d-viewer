@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (ff_hero)</title>
-    <script type="module" crossorigin src="./assets/hero-Ukx7dzvl.js"></script>
+    <script type="module" crossorigin src="./assets/hero-C5gIvFKO.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/env-BQ7G4wuw.js">
-    <link rel="stylesheet" crossorigin href="./assets/hero-QHInLyb1.css">
+    <link rel="stylesheet" crossorigin href="./assets/hero-C8UlVl__.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -55,13 +55,10 @@
                 <span class="tel-metrics">
                   RPM <strong id="tel-rpm">0%</strong> · <strong id="tel-speed">0</strong> km/h
                 </span>
-                <span class="tel-attitude">
-                  Pitch <strong id="tel-pitch">0°</strong> · Roll <strong id="tel-roll">0°</strong> · Yaw <strong id="tel-yaw">0°</strong>
-                </span>
               </div>
               <!-- 2. 油門推力（含 50% 紅色指標線：以下為無焰熱浪區，以上為可見火焰／後燃區）＋ 合併動作組 -->
               <label class="slider-row">
-                <span><span class="label-text">油門推力 <em class="en-label">Throttle · +/-</em></span> <strong id="val-throttle">0%</strong></span>
+                <span>油門推力 <strong id="val-throttle">0%</strong></span>
                 <div class="throttle-track-wrap">
                   <input id="ctrl-throttle" type="range" min="0" max="100" value="0" step="1" />
                   <span
@@ -103,47 +100,34 @@
               </label>
             </div>
             <div class="toggle-row">
-              <label>三點起落架 <em class="en-label">Landing Gear · G</em></label>
+              <label>三點起落架</label>
               <button id="btn-gear" class="pill on">放下</button>
             </div>
-            <div class="keybind-hint" aria-label="基本飛行鍵盤快捷鍵">
-              <span><kbd>↑↓</kbd> Pitch</span>
-              <span><kbd>←→</kbd> Roll</span>
-              <span><kbd>Z/X</kbd> Yaw</span>
-              <span><kbd>+/-</kbd> Throttle</span>
-              <span><kbd>G</kbd> Gear</span>
-              <span><kbd>F</kbd> Flaps</span>
-              <span><kbd>B</kbd> Airbrake</span>
-              <span><kbd>Space</kbd> 平飛回正</span>
-            </div>
-            <div class="rig-action-row">
-              <button id="btn-rig-center" class="btn-secondary">姿態平飛 (Space)</button>
-              <button id="btn-rig-reset" class="btn-secondary">全部歸零</button>
-            </div>
             <label class="slider-row">
-              <span><span class="label-text">座艙蓋開啟 <em class="en-label">Canopy</em></span> <strong id="val-canopy">0°</strong></span>
+              <span>座艙蓋開啟 <strong id="val-canopy">0°</strong></span>
               <input id="ctrl-canopy" type="range" min="0" max="50" value="0" step="1" />
             </label>
             <label class="slider-row">
-              <span><span class="label-text">前鴨翼俯仰 <em class="en-label">Pitch · ↑↓</em></span> <strong id="val-canard">0°</strong></span>
+              <span>前鴨翼俯仰 <strong id="val-canard">0°</strong></span>
               <input id="ctrl-canard" type="range" min="-25" max="25" value="0" step="1" />
             </label>
             <label class="slider-row">
-              <span><span class="label-text">副翼滾轉 <em class="en-label">Roll · ←→</em></span> <strong id="val-aileron">0°</strong></span>
+              <span>副翼滾轉 <strong id="val-aileron">0°</strong></span>
               <input id="ctrl-aileron" type="range" min="-22" max="22" value="0" step="1" />
             </label>
             <label class="slider-row">
-              <span><span class="label-text">襟翼下偏 <em class="en-label">Flaps · F</em></span> <strong id="val-flap">0°</strong></span>
+              <span>襟翼下偏 <strong id="val-flap">0°</strong></span>
               <input id="ctrl-flap" type="range" min="0" max="35" value="0" step="1" />
             </label>
             <label class="slider-row">
-              <span><span class="label-text">雙方向舵偏航 <em class="en-label">Yaw · Z/X</em></span> <strong id="val-rudder">0°</strong></span>
+              <span>雙方向舵偏航 <strong id="val-rudder">0°</strong></span>
               <input id="ctrl-rudder" type="range" min="-25" max="25" value="0" step="1" />
             </label>
             <label class="slider-row">
-              <span><span class="label-text">機背減速板 <em class="en-label">Airbrake · B</em></span> <strong id="val-speedbrake">0°</strong></span>
+              <span>機背減速板 <strong id="val-speedbrake">0°</strong></span>
               <input id="ctrl-speedbrake" type="range" min="0" max="55" value="0" step="1" />
             </label>
+            <button id="btn-rig-reset" class="btn-secondary">全部歸零</button>
           </section>
 
           <!-- 分頁 2：正投影與作者插圖疊圖 -->
