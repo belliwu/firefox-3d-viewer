@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIG-31 Firefox (1982年6月電影 火狐狸)</title>
+    <script type="module" crossorigin src="./assets/main-JL1nOi8B.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-hWHRkRS0.css">
+  </head>
+  <body>
+    <div class="shell-root">
+      <header class="shell-topbar">
+        <div class="shell-brand">
+          <h1>MIG-31 <span>Firefox</span></h1>
+          <small>(1982年6月電影 火狐狸)</small>
+        </div>
+
+        <nav class="shell-tabs" role="tablist" aria-label="機體版本切換">
+          <button
+            type="button"
+            role="tab"
+            class="shell-tab active"
+            data-tab="hero"
+            aria-selected="true"
+            aria-controls="frame-hero"
+          >
+            實機版 <code>ff_hero</code>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="shell-tab"
+            data-tab="kit"
+            aria-selected="false"
+            aria-controls="frame-kit"
+          >
+            套件版 <code>ff_kit</code>
+          </button>
+        </nav>
+
+        <div class="shell-hint">Alt+1 / Alt+2 快速切換</div>
+      </header>
+
+      <main class="shell-stage">
+        <iframe
+          id="frame-hero"
+          class="tab-frame active"
+          title="實機版 (ff_hero)"
+        ></iframe>
+        <iframe
+          id="frame-kit"
+          class="tab-frame"
+          title="套件版 (ff_kit)"
+        ></iframe>
+      </main>
+    </div>
+  </body>
+</html>

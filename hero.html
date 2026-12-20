@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (ff_hero)</title>
+    <script type="module" crossorigin src="./assets/hero-C5gIvFKO.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/env-BQ7G4wuw.js">
+    <link rel="stylesheet" crossorigin href="./assets/hero-C8UlVl__.css">
+  </head>
+  <body>
+    <div id="viewport-root">
+      <canvas id="gl-canvas"></canvas>
+      <!-- 正投影參考插圖半透明疊圖層（獨立於 WebGL Canvas，可調透明度與比例微調） -->
+      <img id="ref-overlay" alt="參考插圖疊圖" />
+      <!-- 左上角標題與即時統計 -->
+      <header class="hud-title">
+        <h1>MIG-31 <span>Firefox</span></h1>
+        <p class="subtitle">實機版 (ff_hero) · 3D PBR 外觀驗證器 · Godot 4 管線預檢</p>
+        <div id="stats-badge" class="stats-badge">載入模型中…</div>
+      </header>
+      <!-- 左下角快速視角列 -->
+      <nav class="hud-views" aria-label="快速視角切換">
+        <button data-view="persp" class="active">透視 3/4</button>
+        <button data-view="top">上視 TOP</button>
+        <button data-view="bottom">下視 BTM</button>
+        <button data-view="left">左側 LEFT</button>
+        <button data-view="right">右側 RIGHT</button>
+        <button data-view="front">前視 FRONT</button>
+        <button data-view="rear">後視 REAR</button>
+      </nav>
+      <!-- 右側抽屜式可隱藏控制面板 -->
+      <aside id="control-panel" class="panel" aria-label="控制面板">
+        <button id="panel-toggle" class="panel-edge-handle" title="收合右側控制面板" aria-expanded="true">
+          <span class="handle-arrow">›</span>
+          <span class="handle-label">控制</span>
+        </button>
+        <div class="panel-header">
+          <span class="panel-title">控制面板</span>
+          <button data-tab="rig" class="tab-btn header-tab active">可動機構</button>
+        </div>
+        <div class="panel-body">
+          <div class="tabs">
+            <button data-tab="scene" class="tab-btn">場景氛圍</button>
+            <button data-tab="overlay" class="tab-btn">疊圖對照</button>
+            <button data-tab="inspect" class="tab-btn">技術檢視</button>
+          </div>
+          <!-- 分頁 1：可動機構 -->
+          <section data-pane="rig" class="pane active">
+            <div class="propulsion-box">
+              <!-- 1. 狀態遙測條（最上方） -->
+              <div class="telemetry-bar">
+                <span id="tel-phase" class="tel-phase">[地面] 地面停機 · 煞車鎖定</span>
+                <span class="tel-metrics">
+                  RPM <strong id="tel-rpm">0%</strong> · <strong id="tel-speed">0</strong> km/h
+                </span>
+              </div>
+              <!-- 2. 油門推力（含 50% 紅色指標線：以下為無焰熱浪區，以上為可見火焰／後燃區）＋ 合併動作組 -->
+              <label class="slider-row">
+                <span>油門推力 <strong id="val-throttle">0%</strong></span>
+                <div class="throttle-track-wrap">
+                  <input id="ctrl-throttle" type="range" min="0" max="100" value="0" step="1" />
+                  <span
+                    class="throttle-red-mark"
+                    title="熱浪／火焰分界線（50%）：紅線以下呈現尾噴口高溫熱浪模糊，以上開始顯現藍白電漿火焰"
+                  ></span>
+                </div>
+              </label>
+              <div class="flight-action-group">
+                <div class="takeoff-brake-row">
+                  <button id="btn-takeoff" class="btn-takeoff">▶ 後燃點火起飛</button>
+                  <button id="btn-brake" class="btn-brake on" title="切換地面煞車（快捷鍵 W）：鎖定可原地試車，鬆開即滑跑起飛">煞車 W</button>
+                </div>
+                <div class="mach-presets" role="group" aria-label="空中馬赫巡航快選檔">
+                  <button type="button" data-mach="0.8" title="切換至空中巡航並調整油門至 Mach 0.8">M0.8</button>
+                  <button type="button" data-mach="1.0" title="調整油門至跨音速 Mach 1.0">M1</button>
+                  <button type="button" data-mach="2.0" title="開啟後燃加速至 Mach 2.0">M2</button>
+                  <button type="button" data-mach="3.0" title="開啟後燃加速至 Mach 3.0">M3</button>
+                  <button type="button" data-mach="5.0" title="全後燃極速衝刺至 Mach 5.0">M5</button>
+                </div>
+              </div>
+              <!-- 3. 雙發渦輪引擎 -->
+              <div class="toggle-row">
+                <label>雙發渦輪引擎</label>
+                <button id="btn-engine" class="pill">關閉</button>
+              </div>
+              <!-- 4. 後燃器火焰 -->
+              <div class="toggle-row">
+                <label>後燃器火焰</label>
+                <button id="btn-afterburner" class="pill">關閉</button>
+              </div>
+              <div class="toggle-row">
+                <label>真實引擎音效</label>
+                <button id="btn-audio" class="pill on">開啟</button>
+              </div>
+              <label class="slider-row">
+                <span>音效音量 <strong id="val-volume">72%</strong></span>
+                <input id="ctrl-volume" type="range" min="0" max="100" value="72" step="1" />
+              </label>
+            </div>
+            <div class="toggle-row">
+              <label>三點起落架</label>
+              <button id="btn-gear" class="pill on">放下</button>
+            </div>
+            <label class="slider-row">
+              <span>座艙蓋開啟 <strong id="val-canopy">0°</strong></span>
+              <input id="ctrl-canopy" type="range" min="0" max="50" value="0" step="1" />
+            </label>
+            <label class="slider-row">
+              <span>前鴨翼俯仰 <strong id="val-canard">0°</strong></span>
+              <input id="ctrl-canard" type="range" min="-25" max="25" value="0" step="1" />
+            </label>
+            <label class="slider-row">
+              <span>副翼滾轉 <strong id="val-aileron">0°</strong></span>
+              <input id="ctrl-aileron" type="range" min="-22" max="22" value="0" step="1" />
+            </label>
+            <label class="slider-row">
+              <span>襟翼下偏 <strong id="val-flap">0°</strong></span>
+              <input id="ctrl-flap" type="range" min="0" max="35" value="0" step="1" />
+            </label>
+            <label class="slider-row">
+              <span>雙方向舵偏航 <strong id="val-rudder">0°</strong></span>
+              <input id="ctrl-rudder" type="range" min="-25" max="25" value="0" step="1" />
+            </label>
+            <label class="slider-row">
+              <span>機背減速板 <strong id="val-speedbrake">0°</strong></span>
+              <input id="ctrl-speedbrake" type="range" min="0" max="55" value="0" step="1" />
+            </label>
+            <button id="btn-rig-reset" class="btn-secondary">全部歸零</button>
+          </section>
+
+          <!-- 分頁 2：正投影與作者插圖疊圖 -->
+          <section data-pane="overlay" class="pane">
+            <p class="hint">切換至 <strong>上視 / 左側 / 前視</strong> 時會自動對應作者正投影插圖。</p>
+            <div class="toggle-row">
+              <label>顯示參考疊圖</label>
+              <button id="btn-overlay" class="pill">關閉</button>
+            </div>
+            <label class="slider-row">
+              <span>疊圖不透明度 <strong id="val-overlay-alpha">45%</strong></span>
+              <input id="ctrl-overlay-alpha" type="range" min="0" max="100" value="45" step="1" />
+            </label>
+            <label class="slider-row">
+              <span>疊圖縮放微調 <strong id="val-overlay-scale">100%</strong></span>
+              <input id="ctrl-overlay-scale" type="range" min="60" max="150" value="100" step="1" />
+            </label>
+            <label class="slider-row">
+              <span>水平偏移 <strong id="val-overlay-x">0 px</strong></span>
+              <input id="ctrl-overlay-x" type="range" min="-240" max="240" value="0" step="1" />
+            </label>
+            <label class="slider-row">
+              <span>垂直偏移 <strong id="val-overlay-y">0 px</strong></span>
+              <input id="ctrl-overlay-y" type="range" min="-240" max="240" value="0" step="1" />
+            </label>
+            <button id="btn-overlay-reset" class="btn-secondary">重設對齊偏移</button>
+          </section>
+
+          <!-- 分頁 3：技術檢視工具 -->
+          <section data-pane="inspect" class="pane">
+            <div class="toggle-row">
+              <label>線框疊加（Wireframe）</label>
+              <button id="btn-wireframe" class="pill">關閉</button>
+            </div>
+            <div class="toggle-row">
+              <label>UV 棋盤檢測</label>
+              <button id="btn-uvcheck" class="pill">關閉</button>
+            </div>
+            <div class="toggle-row">
+              <label>尺寸標尺與外框</label>
+              <button id="btn-ruler" class="pill">關閉</button>
+            </div>
+            <div class="toggle-row">
+              <label>Pivot 座標軸指示</label>
+              <button id="btn-pivots" class="pill">關閉</button>
+            </div>
+            <div id="tech-summary" class="tech-summary"></div>
+            <div class="node-tree-wrap">
+              <div class="node-tree-title">GLB 節點階層</div>
+              <pre id="node-tree" class="node-tree"></pre>
+            </div>
+          </section>
+
+          <!-- 分頁 4：場景氛圍與運鏡 -->
+          <section data-pane="scene" class="pane">
+            <label class="select-row">
+              <span>環境氛圍</span>
+              <select id="ctrl-env">
+                <option value="studio" selected>深色攝影棚</option>
+                <option value="hangar">冷冽機庫</option>
+                <option value="altitude">高空巡弋</option>
+              </select>
+            </label>
+            <div class="toggle-row">
+              <label>自動環繞運鏡</label>
+              <button id="btn-orbit" class="pill">關閉</button>
+            </div>
+            <div class="toggle-row">
+              <label>航行燈閃爍</label>
+              <button id="btn-navlights" class="pill on">開啟</button>
+            </div>
+            <div class="toggle-row">
+              <label>地面燈（滑行／著陸）</label>
+              <button id="btn-landinglight" class="pill on">開啟</button>
+            </div>
+            <label class="slider-row">
+              <span>曝光亮度 <strong id="val-exposure">1.15</strong></span>
+              <input id="ctrl-exposure" type="range" min="0.4" max="2.4" value="1.15" step="0.05" />
+            </label>
+          </section>
+        </div>
+      </aside>
+      <!-- 載入遮罩 -->
+      <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loading-text">正在載入 firefox_high.glb（88.8k tris + PBR 貼圖）…</p>
+      </div>
+    </div>
+  </body>
+</html>

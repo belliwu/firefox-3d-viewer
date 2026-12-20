@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 套件版 (ff_kit)</title>
+    <script type="module" crossorigin src="./assets/kit-76JyRssz.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/env-BQ7G4wuw.js">
+    <link rel="stylesheet" crossorigin href="./assets/kit-BynUtN26.css">
+  </head>
+  <body>
+    <div id="viewport-root">
+      <canvas id="gl-canvas"></canvas>
+      <!-- 原始塑膠零件附圖半透明疊圖層（供零件攤平模式比對） -->
+      <img id="ref-overlay" alt="塑膠零件附圖疊圖" />
+
+      <!-- 左上角標題與統計 -->
+      <header class="hud-title">
+        <h1>MIG-31 <span>Firefox</span></h1>
+        <p class="subtitle">
+          套件版 (ff_kit) · 33 組獨立塑膠零件 3D 拆解與組裝
+        </p>
+        <div class="hud-meta-row">
+          <div id="stats-badge" class="stats-badge">載入塑膠零件模型中…</div>
+        </div>
+      </header>
+
+      <!-- 頂部中央：四大拆裝模式快捷列 -->
+      <nav class="hud-modes" aria-label="拆解與組裝模式">
+        <button data-mode="flat">零件攤平（附圖排版）</button>
+        <button data-mode="exploded">爆炸拆解</button>
+        <button data-mode="step">分步組裝（1–8）</button>
+        <button data-mode="assembled" class="active">完成立體飛機</button>
+      </nav>
+
+      <!-- 點選零件檢視浮卡 -->
+      <section id="part-card" class="part-card">
+        <div class="part-card-top">
+          <span id="part-card-code" class="part-card-code">A1</span>
+          <button id="btn-part-close" class="icon-close" title="取消選取">
+            ✕
+          </button>
+        </div>
+        <h4 id="part-card-name">主機體上殼</h4>
+        <p id="part-card-meta">機體核心</p>
+        <div class="part-card-actions">
+          <button id="btn-part-focus">聚焦檢視</button>
+          <button id="btn-part-isolate">孤立單看</button>
+          <button id="btn-part-pull">拔出檢視</button>
+        </div>
+      </section>
+
+      <!-- 分步組裝說明浮卡 -->
+      <section id="step-card" class="step-card">
+        <div class="step-card-head">
+          <span id="step-badge" class="step-badge">STEP 1 / 8</span>
+          <h3 id="step-title">主機體核心合模</h3>
+        </div>
+        <p id="step-desc"></p>
+      </section>
+
+      <!-- 左下角快速視角列 -->
+      <nav class="hud-views" aria-label="快速視角切換">
+        <button data-view="persp" class="active">透視 3/4</button>
+        <button data-view="flat_top">俯視零件盤</button>
+        <button data-view="top">上視 TOP</button>
+        <button data-view="bottom">下視 BTM</button>
+        <button data-view="left">左側 LEFT</button>
+        <button data-view="right">右側 RIGHT</button>
+        <button data-view="front">前視 FRONT</button>
+        <button data-view="rear">後視 REAR</button>
+      </nav>
+
+      <!-- 右側可摺疊控制面板 -->
+      <aside id="control-panel" class="panel">
+        <button id="panel-toggle" class="panel-toggle" title="摺疊／展開面板">
+          控制面板 ▾
+        </button>
+        <div class="panel-body">
+          <div class="tabs">
+            <button data-tab="assembly" class="active">拆裝控制</button>
+            <button data-tab="parts">零件清冊</button>
+            <button data-tab="ref">附圖對照</button>
+            <button data-tab="scene">場景技術</button>
+          </div>
+
+          <!-- 分頁 1：拆解與組裝控制 -->
+          <section data-pane="assembly" class="pane active">
+            <div class="btn-grid-2">
+              <button data-mode="flat" class="btn-choice">零件攤平</button>
+              <button data-mode="exploded" class="btn-choice">爆炸拆解</button>
+              <button data-mode="step" class="btn-choice">分步組裝</button>
+              <button data-mode="assembled" class="btn-choice active">
+                完成飛機
+              </button>
+            </div>
+
+            <label class="slider-row">
+              <span>爆炸拆解距離 <strong id="val-explode">0%</strong></span>
+              <input
+                id="ctrl-explode"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                step="1"
+              />
+            </label>
+
+            <div class="divider"></div>
+
+            <label class="slider-row">
+              <span
+                >組裝說明書進度 <strong id="val-step">Step 8 / 8</strong></span
+              >
+              <input
+                id="ctrl-step"
+                type="range"
+                min="1"
+                max="8"
+                value="8"
+                step="1"
+              />
+            </label>
+            <div class="step-nav">
+              <button id="btn-step-prev" class="btn-secondary">◀ 上一步</button>
+              <button id="btn-autoplay" class="btn-secondary">
+                ▶ 自動組裝演示
+              </button>
+              <button id="btn-step-next" class="btn-secondary">下一步 ▶</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="hint">塗裝材質模式</p>
+            <div class="btn-grid-2">
+              <button data-finish="resin" class="btn-choice active">
+                素組樹酯（附圖色）
+              </button>
+              <button data-finish="stealth" class="btn-choice">
+                電影消光黑塗裝
+              </button>
+            </div>
+
+            <div class="toggle-row">
+              <label>蘇聯紅星與 CCCP 水貼</label>
+              <button id="btn-decals" class="pill on">開啟</button>
+            </div>
+            <div class="toggle-row">
+              <label>掀開透明座艙罩看內構</label>
+              <button id="btn-canopy" class="pill">關閉</button>
+            </div>
+            <button id="btn-reset-pulls" class="btn-secondary">
+              復位所有單件拔出／選取
+            </button>
+          </section>
+
+          <!-- 分頁 2：32 組零件清冊 -->
+          <section data-pane="parts" class="pane">
+            <p class="hint">
+              點擊清單或直接在 3D
+              畫面點選零件，即可高亮、聚焦、孤立單看或拔出檢視。
+            </p>
+            <div id="parts-list" class="parts-list"></div>
+          </section>
+
+          <!-- 分頁 3：原始附圖對照與疊圖 -->
+          <section data-pane="ref" class="pane">
+            <p class="hint">
+              原始塑膠零件附圖（開啟疊圖會自動切換至俯視零件盤方便比對排版）：
+            </p>
+            <img
+              src="./refs/kit_parts.jpg"
+              alt="附圖零件排布"
+              class="ref-thumb"
+            />
+            <div class="toggle-row">
+              <label>畫面半透明疊圖對照</label>
+              <button id="btn-overlay" class="pill">關閉</button>
+            </div>
+            <label class="slider-row">
+              <span
+                >疊圖不透明度 <strong id="val-overlay-alpha">42%</strong></span
+              >
+              <input
+                id="ctrl-overlay-alpha"
+                type="range"
+                min="0"
+                max="100"
+                value="42"
+                step="1"
+              />
+            </label>
+            <label class="slider-row">
+              <span
+                >疊圖縮放微調 <strong id="val-overlay-scale">100%</strong></span
+              >
+              <input
+                id="ctrl-overlay-scale"
+                type="range"
+                min="60"
+                max="150"
+                value="100"
+                step="1"
+              />
+            </label>
+            <label class="slider-row">
+              <span>水平偏移 <strong id="val-overlay-x">0 px</strong></span>
+              <input
+                id="ctrl-overlay-x"
+                type="range"
+                min="-240"
+                max="240"
+                value="0"
+                step="1"
+              />
+            </label>
+            <label class="slider-row">
+              <span>垂直偏移 <strong id="val-overlay-y">0 px</strong></span>
+              <input
+                id="ctrl-overlay-y"
+                type="range"
+                min="-240"
+                max="240"
+                value="0"
+                step="1"
+              />
+            </label>
+            <button id="btn-overlay-reset" class="btn-secondary">
+              重設對齊偏移
+            </button>
+          </section>
+
+          <!-- 分頁 4：場景氛圍與技術檢視 -->
+          <section data-pane="scene" class="pane">
+            <label class="select-row">
+              <span>展示環境</span>
+              <select id="ctrl-env">
+                <option value="workbench" selected>
+                  藍色模型工作墊（附圖風）
+                </option>
+                <option value="studio">深色攝影棚</option>
+                <option value="hangar">冷冽機庫</option>
+                <option value="altitude">高空巡弋</option>
+              </select>
+            </label>
+            <div class="toggle-row">
+              <label>自動環繞運鏡</label>
+              <button id="btn-orbit" class="pill">關閉</button>
+            </div>
+            <div class="toggle-row">
+              <label>線框疊加（Wireframe）</label>
+              <button id="btn-wireframe" class="pill">關閉</button>
+            </div>
+            <div class="toggle-row">
+              <label>尺寸外框標尺（18m）</label>
+              <button id="btn-ruler" class="pill">關閉</button>
+            </div>
+            <label class="slider-row">
+              <span>曝光亮度 <strong id="val-exposure">1.12</strong></span>
+              <input
+                id="ctrl-exposure"
+                type="range"
+                min="0.4"
+                max="2.4"
+                value="1.12"
+                step="0.04"
+              />
+            </label>
+            <div id="tech-summary" class="tech-summary"></div>
+            <div class="node-tree-wrap">
+              <div class="node-tree-title">GLB 套件零件階層</div>
+              <pre id="node-tree" class="node-tree"></pre>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- 載入遮罩 -->
+      <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loading-text">
+          正在載入 firefox_kit.glb（33 組塑膠套件零件 + PBR 刻線貼圖）…
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
