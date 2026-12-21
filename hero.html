@@ -4,14 +4,55 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
-    <script type="module" crossorigin src="./assets/hero-DojWaNyD.js"></script>
+    <script type="module" crossorigin src="./assets/hero-DV-PUnJ_.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/env-Cetp0kav.js">
-    <link rel="stylesheet" crossorigin href="./assets/hero-Cxv8d3YR.css">
+    <link rel="modulepreload" crossorigin href="./assets/env-C8t5wJSg.js">
+    <link rel="stylesheet" crossorigin href="./assets/hero-B6h8nQs_.css">
   </head>
   <body>
     <div id="viewport-root">
       <canvas id="gl-canvas"></canvas>
+      <!-- 1982 火狐狸復古綠色線框航電 HUD 疊加層（不阻擋滑鼠操作） -->
+      <div id="firefox-hud" class="firefox-hud visible" aria-hidden="true">
+        <div class="hud-top-bar">
+          <span class="hud-tag">MIG-31 FIREFOX · AVIONICS</span>
+          <div class="hud-hdg-box">
+            <span class="hud-hdg-label">HDG</span>
+            <strong id="hud-hdg-val">045°</strong>
+          </div>
+          <span id="hud-mode-tag" class="hud-tag">STBY</span>
+        </div>
+        <div class="hud-center-grid">
+          <div class="hud-tape hud-tape-left">
+            <span class="hud-tape-title">IAS / MACH</span>
+            <strong id="hud-spd-val">0</strong>
+            <span class="hud-tape-unit">KM/H</span>
+            <div id="hud-mach-val" class="hud-sub-val">M 0.00</div>
+          </div>
+          <div class="hud-boresight-wrap">
+            <div id="hud-pitch-ladder" class="hud-pitch-ladder">
+              <div class="pitch-line"><span>+10</span><i></i><i></i><span>+10</span></div>
+              <div class="pitch-line pitch-horizon"><span>0</span><i></i><i></i><span>0</span></div>
+              <div class="pitch-line pitch-neg"><span>-10</span><i></i><i></i><span>-10</span></div>
+            </div>
+            <div class="hud-waterline">
+              <span></span><b></b><span></span>
+            </div>
+            <div id="hud-low-alt-warn" class="hud-low-alt-warn">⚠ LOW ALT ⚠</div>
+          </div>
+          <div class="hud-tape hud-tape-right">
+            <span class="hud-tape-title">RADALT</span>
+            <strong id="hud-radalt-val">0</strong>
+            <span class="hud-tape-unit">M AGL</span>
+            <div id="hud-alt-val" class="hud-sub-val">BARO 0 m</div>
+          </div>
+        </div>
+        <div class="hud-bottom-bar">
+          <span>WPT <strong id="hud-wpt-code">WP-02</strong></span>
+          <span>DIST <strong id="hud-wpt-dist">-- km</strong></span>
+          <span>BRG <strong id="hud-wpt-brg">---°</strong></span>
+        </div>
+      </div>
       <!-- 正投影參考插圖半透明疊圖層（獨立於 WebGL Canvas，可調透明度與比例微調） -->
       <img id="ref-overlay" alt="參考插圖疊圖" />
       <!-- 左上角標題與即時統計 -->
@@ -50,6 +91,9 @@
           </button>
           <button type="button" role="tab" data-tab="overlay" data-title="疊圖對照" class="edge-tab tab-btn" aria-selected="false">
             疊圖對照
+          </button>
+          <button type="button" role="tab" data-tab="avionics" data-title="航電HUD" class="edge-tab tab-btn" aria-selected="false">
+            航電HUD
           </button>
         </nav>
         <div class="panel-header">
@@ -210,6 +254,20 @@
               <div class="node-tree-title">GLB 節點階層</div>
               <pre id="node-tree" class="node-tree"></pre>
             </div>
+            <!-- 跨裝置 GPU 偵測與三段畫質手動覆寫 -->
+            <div class="quality-box">
+              <div class="quality-head">
+                <span>畫質分級 <em class="en-label">Quality</em></span>
+                <span id="gpu-badge" class="gpu-badge" title="偵測到的顯示卡型號">偵測 GPU 中…</span>
+              </div>
+              <div class="quality-group" role="group" aria-label="畫質分級切換">
+                <button type="button" data-quality="auto" class="quality-btn active">自動偵測</button>
+                <button type="button" data-quality="low" class="quality-btn">高效能 (手機)</button>
+                <button type="button" data-quality="medium" class="quality-btn">標準 (筆電)</button>
+                <button type="button" data-quality="high" class="quality-btn">極致 (獨顯)</button>
+              </div>
+              <div id="quality-meta" class="quality-meta">DPR -- · 陰影 -- · 地形網格 --</div>
+            </div>
           </section>
 
           <!-- 分頁 4：場景氛圍與運鏡 -->
@@ -247,6 +305,16 @@
               <span>曝光亮度 <strong id="val-exposure">1.15</strong></span>
               <input id="ctrl-exposure" type="range" min="0.4" max="2.4" value="1.15" step="0.05" />
             </label>
+            <!-- 低空 3D 風景模式（貼海動態海浪 / 貼地雪山地形） -->
+            <div class="low-alt-box">
+              <div class="low-alt-title">低空 3D 風景模式 <em class="en-label">Low Altitude</em></div>
+              <div class="low-alt-group" role="group" aria-label="低空 3D 風景模式">
+                <button type="button" data-lowalt="off" class="low-alt-btn active">關閉地面</button>
+                <button type="button" data-lowalt="sea" class="low-alt-btn">貼海飛行（Sea Skimming）</button>
+                <button type="button" data-lowalt="terrain" class="low-alt-btn">貼地飛行（Terrain Hugging）</button>
+              </div>
+              <p class="hint">選擇貼海或貼地將自動切入空中巡航並生成無限捲動 3D 海浪／雪山地形。</p>
+            </div>
           </section>
 
           <!-- 分頁 5：地圖路由與空戰預備 -->
@@ -282,8 +350,49 @@
               <button type="button" id="btn-route-clouds" class="btn-secondary" disabled title="需先起飛離地才可套用高空戰區雲層">套用戰區雲層</button>
               <button type="button" id="btn-route-cruise" class="btn-secondary accent">啟動航線巡航</button>
             </div>
+            <label class="checkbox-row" title="將戰區 GPS 航點即時投影為 3D 空中導航光柱與航路連線">
+              <input id="ctrl-airway-beacons" type="checkbox" checked />
+              <span>顯示 3D 空中航路光柱與連線</span>
+            </label>
             <div id="route-waypoints" class="waypoint-list" role="list" aria-label="航點清單"></div>
             <p class="hint">此分頁專注於航線導航與真實衛星地理路由；敵機與防空雷達搜索將獨立於「雷達搜索」分頁。</p>
+          </section>
+
+          <!-- 分頁 6：航電 HUD（獨立分頁） -->
+          <section data-pane="avionics" class="pane">
+            <div class="toggle-row">
+              <label>火狐狸綠色線框 HUD</label>
+              <button id="btn-hud-toggle" class="pill on">開啟</button>
+            </div>
+            <label class="slider-row">
+              <span><span class="label-text">低空警戒高度 <em class="en-label">LOW ALT</em></span> <strong id="val-low-alt-warn">30 m</strong></span>
+              <input id="ctrl-low-alt-warn" type="range" min="10" max="150" value="30" step="5" />
+            </label>
+            <div class="avionics-card">
+              <div class="avionics-card-head">
+                <span>即時航電遙測</span>
+                <span id="av-low-alt-status" class="av-status-badge">SAFE</span>
+              </div>
+              <div class="avionics-grid">
+                <div class="av-cell">
+                  <span class="av-label">離地高度 RADALT</span>
+                  <strong id="av-radalt">0 m</strong>
+                </div>
+                <div class="av-cell">
+                  <span class="av-label">磁航向 HDG</span>
+                  <strong id="av-hdg">045°</strong>
+                </div>
+                <div class="av-cell">
+                  <span class="av-label">下一導航點 WPT</span>
+                  <strong id="av-wpt-code">WP-02</strong>
+                </div>
+                <div class="av-cell">
+                  <span class="av-label">WPT 距離 / 方位</span>
+                  <strong id="av-wpt-nav">-- km · ---°</strong>
+                </div>
+              </div>
+            </div>
+            <p class="hint">低空貼海／貼地飛行時，若 RADALT 低於警戒高度，主畫面 HUD 中央將觸發紅色 LOW ALT 閃爍警報。</p>
           </section>
         </div>
       </aside>
