@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
-    <script type="module" crossorigin src="./assets/hero-Cf1p7cwl.js"></script>
+    <script type="module" crossorigin src="./assets/hero-II8N12JX.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-_EmRtiJU.js">
-    <link rel="stylesheet" crossorigin href="./assets/hero-BehalCkb.css">
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-BfQmub0D.js">
+    <link rel="stylesheet" crossorigin href="./assets/hero-DsNbYHYF.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -63,26 +64,9 @@
       </div>
       <!-- 正投影參考插圖半透明疊圖層（獨立於 WebGL Canvas，可調透明度與比例微調） -->
       <img id="ref-overlay" alt="參考插圖疊圖" />
-      <!-- 左上角標題列（主標題與白邊紅星徽章組成品牌 Logo，副標題置於下方靠左） -->
+      <!-- 左上角標題列（電影原著標題與實機版副標題，品牌 Logo 已統一置於外殼頂部列） -->
       <header class="hud-title">
-        <h1>
-          MIG-31 <span>Firefox</span>
-          <svg
-            class="brand-red-star"
-            viewBox="0 0 64 64"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <polygon
-              points="32,5 39.6,23.6 59.6,24.8 44.2,37.8 49.1,57.4 32,46.6 14.9,57.4 19.8,37.8 4.4,24.8 24.4,23.6"
-              fill="#e8524d"
-              stroke="#edf2f7"
-              stroke-width="4.2"
-              stroke-linejoin="miter"
-              stroke-miterlimit="5"
-            />
-          </svg>
-        </h1>
+        <h1>1982年6月電影 <span>火狐狸</span></h1>
         <p class="subtitle">3D PBR 外觀驗證器 · Godot 4 管線預檢</p>
       </header>
       <!-- 頂部常駐極簡氣動數值膠囊（不遮擋中央戰機，自動避讓右側控制面板並支援響應式） -->
@@ -391,33 +375,35 @@
             <label class="select-row" title="可用右側數字鍵 Num1~4 快速切換戰區">
               <span>作戰戰區 <em class="en-label">Num1-4</em></span>
               <select id="ctrl-theater">
-                <option value="thule" selected>1. 格陵蘭 Thule 基地</option>
-                <option value="bilyarsk">2. 蘇聯 Bilyarsk 基地</option>
-                <option value="arctic">3. 北極冰原航線</option>
-                <option value="pacific">4. 北太平洋雲海</option>
+                <option value="bilyarsk" selected>1. 蘇聯 Bilyarsk 基地</option>
+                <option value="arctic">2. 北極冰原／巴倫支海</option>
+                <option value="thule">3. 格陵蘭 Thule 基地</option>
+                <option value="pacific">4. 白令海峽／北太平洋</option>
               </select>
             </label>
-            <p id="route-subtitle" class="hint">極地雪山峽谷穿雲 · 攔截突圍（真實極地座標）</p>
+            <p id="route-subtitle" class="hint">第一幕起飛突圍 · 烏拉爾山脈貼地雪山規避雷達（54.98°N → 64.50°N）</p>
             <div class="route-map-wrap">
-              <div class="route-map-toolbar">
-                <button type="button" id="btn-layer-sat" class="map-layer-btn active">真實衛星</button>
-                <button type="button" id="btn-layer-dark" class="map-layer-btn">深色地形</button>
-                <button type="button" id="btn-map-fit" class="map-layer-btn" title="縮放至完整戰區航線">全覽</button>
+              <div class="route-map-toolbar" role="group" aria-label="地圖底圖與 3D 紋理風格切換">
+                <button type="button" id="btn-layer-sat" class="map-layer-btn active" aria-pressed="true">真實衛星</button>
+                <button type="button" id="btn-layer-dark" class="map-layer-btn" aria-pressed="false">深色地形</button>
+              </div>
+              <div class="route-map-corner-actions">
+                <button type="button" id="btn-map-fit" class="map-fit-btn" title="重置縮放至完整戰區航線並恢復自動跟隨">全覽</button>
               </div>
               <div id="route-map" aria-label="真實戰術衛星地圖"></div>
             </div>
             <div class="route-coord-bar">
               <span>GPS 座標</span>
-              <strong id="route-coord">76.53°N, 68.70°W</strong>
+              <strong id="route-coord">54.98°N, 60.12°E</strong>
             </div>
             <div class="route-metrics">
-              <span>航向 <strong id="route-hdg">045°</strong></span>
-              <span>剩餘 <strong id="route-dist">1,480 km</strong></span>
+              <span>航向 <strong id="route-hdg">359°</strong></span>
+              <span>剩餘 <strong id="route-dist">1,058 km</strong></span>
               <span>ETA <strong id="route-eta">--</strong></span>
             </div>
             <div class="route-action-row">
-              <button type="button" id="btn-route-clouds" class="btn-secondary" title="切入戶外空域並套用目前戰區專屬天候與雲層">套用戰區雲層</button>
-              <button type="button" id="btn-route-cruise" class="btn-secondary accent">啟動航線巡航</button>
+              <button type="button" id="btn-route-clouds" class="btn-secondary" title="切入戶外空域並同步套用目前戰區的雲層主題與 3D 貼地／貼海地形">套用戰區環境</button>
+              <button type="button" id="btn-route-cruise" class="btn-secondary accent" title="啟動或解除戰區自動導航巡航（手動飛控時自動解除）">啟動航線巡航</button>
             </div>
             <div id="route-waypoints" class="waypoint-list" role="list" aria-label="航點清單"></div>
             <p class="hint">此分頁專注於航線導航與真實衛星地理路由；敵機與防空雷達搜索將獨立於「雷達搜索」分頁。</p>
