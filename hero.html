@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
-    <script type="module" crossorigin src="./assets/hero-DIkPLz1_.js"></script>
+    <script type="module" crossorigin src="./assets/hero-CTZVm2Qq.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/env-uzeo0swS.js">
-    <link rel="stylesheet" crossorigin href="./assets/hero-C4kqIV1r.css">
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-_EmRtiJU.js">
+    <link rel="stylesheet" crossorigin href="./assets/hero-DOmFCsTV.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -63,12 +63,13 @@
       </div>
       <!-- 正投影參考插圖半透明疊圖層（獨立於 WebGL Canvas，可調透明度與比例微調） -->
       <img id="ref-overlay" alt="參考插圖疊圖" />
-      <!-- 左上角標題與即時統計 -->
+      <!-- 左上角標題列（主標題與副標題同列水平對齊） -->
       <header class="hud-title">
         <h1>MIG-31 <span>Firefox</span></h1>
         <p class="subtitle">實機版 (FF_Hero) · 3D PBR 外觀驗證器 · Godot 4 管線預檢</p>
-        <div id="stats-badge" class="stats-badge">載入模型中…</div>
       </header>
+      <!-- 右上角 Xbox 手把連線徽章（與主標題同水平線，自動避開右側面板與書籤） -->
+      <div id="gamepad-badge" class="gamepad-badge" hidden>🎮 Xbox 手把已連線</div>
       <!-- 左下角快速視角列（依地面停機／空中飛行自動切換最適攝影機組合） -->
       <nav id="hud-views" class="hud-views" aria-label="快速視角切換">
         <button data-view="free" data-mode="both" data-ground-label="自由 3/4" data-air-label="自由 Free" class="active" title="滑鼠左鍵 360° 自由環繞，空中自動跟隨戰機位移">自由 3/4</button>
@@ -155,10 +156,18 @@
                 <label>雙發渦輪引擎</label>
                 <button id="btn-engine" class="pill">關閉</button>
               </div>
-              <!-- 4. 後燃器火焰 -->
+              <!-- 4. 後燃器火焰與氣動特效強制覆寫 -->
               <div class="toggle-row">
                 <label>後燃器火焰</label>
                 <button id="btn-afterburner" class="pill">關閉</button>
+              </div>
+              <div class="toggle-row" title="關閉時於 Mach 0.95~1.05 跨音速區間自動觸發；開啟可手動強制顯示音爆雲錐">
+                <label>音爆雲錐（手動強制）</label>
+                <button id="btn-force-sonicboom" class="pill">關閉</button>
+              </div>
+              <div class="toggle-row" title="關閉時於高速大坡度轉彎高 G 力或急拉升自動觸發；開啟可手動強制顯示翼尖拉煙">
+                <label>翼尖拉煙（手動強制）</label>
+                <button id="btn-force-vapor" class="pill">關閉</button>
               </div>
               <div class="toggle-row">
                 <label>真實引擎音效</label>
@@ -181,13 +190,13 @@
               <span><kbd>↑↓</kbd> Pitch</span>
               <span><kbd>←→</kbd> Roll</span>
               <span><kbd>Z/X</kbd> Yaw</span>
-              <span><kbd>+/-</kbd> Throttle</span>
-              <span><kbd>G</kbd> Gear</span>
-              <span><kbd>F</kbd> Flaps</span>
-              <span><kbd>B</kbd> Airbrake</span>
-              <span><kbd>Space</kbd> 拉平姿態</span>
-              <span><kbd>R</kbd> 拉平回原點</span>
-              <span><kbd>右鍵</kbd> 自由張望</span>
+              <span><kbd>Shift/Ctrl/滾輪</kbd> 油門</span>
+              <span><kbd>Space</kbd> 後燃</span>
+              <span><kbd>M</kbd> 馬赫循環</span>
+              <span><kbd>V</kbd> 視角</span>
+              <span><kbd>R</kbd> 一鍵改平</span>
+              <span><kbd>H</kbd> 收合側欄</span>
+              <span><kbd>G/F/B/W</kbd> 機構/煞車</span>
             </div>
             <div class="rig-action-row">
               <button id="btn-rig-center" class="btn-secondary" title="保持目前飛行位置，一鍵拉平機身姿態（Space）">姿態拉平</button>
@@ -278,6 +287,7 @@
               <label>Pivot 座標軸指示</label>
               <button id="btn-pivots" class="pill">關閉</button>
             </div>
+            <div id="stats-badge" class="stats-badge stats-badge-panel">載入模型中…</div>
             <div id="tech-summary" class="tech-summary"></div>
             <div class="node-tree-wrap">
               <div class="node-tree-title">GLB 節點階層</div>
