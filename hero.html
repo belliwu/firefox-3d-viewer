@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
-    <script type="module" crossorigin src="./assets/hero-CTZVm2Qq.js"></script>
+    <script type="module" crossorigin src="./assets/hero-Cf1p7cwl.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/OrbitControls-_EmRtiJU.js">
-    <link rel="stylesheet" crossorigin href="./assets/hero-DOmFCsTV.css">
+    <link rel="stylesheet" crossorigin href="./assets/hero-BehalCkb.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -63,12 +63,35 @@
       </div>
       <!-- 正投影參考插圖半透明疊圖層（獨立於 WebGL Canvas，可調透明度與比例微調） -->
       <img id="ref-overlay" alt="參考插圖疊圖" />
-      <!-- 左上角標題列（主標題與副標題同列水平對齊） -->
+      <!-- 左上角標題列（主標題與白邊紅星徽章組成品牌 Logo，副標題置於下方靠左） -->
       <header class="hud-title">
-        <h1>MIG-31 <span>Firefox</span></h1>
-        <p class="subtitle">實機版 (FF_Hero) · 3D PBR 外觀驗證器 · Godot 4 管線預檢</p>
+        <h1>
+          MIG-31 <span>Firefox</span>
+          <svg
+            class="brand-red-star"
+            viewBox="0 0 64 64"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <polygon
+              points="32,5 39.6,23.6 59.6,24.8 44.2,37.8 49.1,57.4 32,46.6 14.9,57.4 19.8,37.8 4.4,24.8 24.4,23.6"
+              fill="#e8524d"
+              stroke="#edf2f7"
+              stroke-width="4.2"
+              stroke-linejoin="miter"
+              stroke-miterlimit="5"
+            />
+          </svg>
+        </h1>
+        <p class="subtitle">3D PBR 外觀驗證器 · Godot 4 管線預檢</p>
       </header>
-      <!-- 右上角 Xbox 手把連線徽章（與主標題同水平線，自動避開右側面板與書籤） -->
+      <!-- 頂部常駐極簡氣動數值膠囊（不遮擋中央戰機，自動避讓右側控制面板並支援響應式） -->
+      <div id="aero-status-bar" class="aero-hud-pills" aria-label="即時氣動數值">
+        <span id="aero-pill-speed" class="aero-pill">0 km/h · M0.00</span>
+        <span id="aero-pill-alt" class="aero-pill">0 m · +0 m/s</span>
+        <span id="aero-pill-g" class="aero-pill aero-pill-g">1.0 G</span>
+      </div>
+      <!-- 右上角 Xbox 手把連線徽章（位於氣動膠囊下方，自動避開右側面板與書籤） -->
       <div id="gamepad-badge" class="gamepad-badge" hidden>🎮 Xbox 手把已連線</div>
       <!-- 左下角快速視角列（依地面停機／空中飛行自動切換最適攝影機組合） -->
       <nav id="hud-views" class="hud-views" aria-label="快速視角切換">
@@ -227,6 +250,27 @@
               <span><span class="label-text">機背減速板 <em class="en-label">Airbrake · B</em></span> <strong id="val-speedbrake">0°</strong></span>
               <input id="ctrl-speedbrake" type="range" min="0" max="55" value="0" step="1" />
             </label>
+            <!-- 基本飛行分頁底部：精簡唯讀氣動即時狀態（開發測試對照） -->
+            <div class="aero-status-card" aria-label="氣動即時狀態">
+              <div class="aero-status-head">
+                <span>氣動即時狀態</span>
+                <span class="en-label">Aero Telemetry</span>
+              </div>
+              <div class="aero-status-grid">
+                <div class="aero-stat-cell">
+                  <span class="aero-stat-label">大氣密度</span>
+                  <strong id="aero-density" class="aero-stat-val">100%</strong>
+                </div>
+                <div class="aero-stat-cell">
+                  <span class="aero-stat-label">升力狀態</span>
+                  <strong id="aero-lift-status" class="aero-stat-val ok">正常</strong>
+                </div>
+                <div class="aero-stat-cell">
+                  <span class="aero-stat-label">即時過載</span>
+                  <strong id="aero-gload" class="aero-stat-val">1.0 G</strong>
+                </div>
+              </div>
+            </div>
           </section>
 
           <!-- 分頁 2：正投影與作者插圖疊圖 -->
