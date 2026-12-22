@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
-    <script type="module" crossorigin src="./assets/hero-ndeDi_bg.js"></script>
+    <script type="module" crossorigin src="./assets/hero-DIkPLz1_.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/env-DJjz_neS.js">
-    <link rel="stylesheet" crossorigin href="./assets/hero-B-Y8cz0w.css">
+    <link rel="modulepreload" crossorigin href="./assets/env-uzeo0swS.js">
+    <link rel="stylesheet" crossorigin href="./assets/hero-C4kqIV1r.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -35,8 +35,16 @@
               <div class="pitch-line pitch-horizon"><span>0</span><i></i><i></i><span>0</span></div>
               <div class="pitch-line pitch-neg"><span>-10</span><i></i><i></i><span>-10</span></div>
             </div>
-            <div class="hud-waterline">
+            <div class="hud-waterline" title="機頭基準線（Boresight / Waterline）">
               <span></span><b></b><span></span>
+            </div>
+            <!-- 速度矢量標（Flight Path Marker / Velocity Vector）：指示戰機質心實際飛行方向 -->
+            <div id="hud-fpm" class="hud-fpm" title="速度矢量標（Flight Path Marker）">
+              <span class="fpm-wing fpm-wing-l"></span>
+              <span class="fpm-ring"></span>
+              <span class="fpm-fin"></span>
+              <span class="fpm-wing fpm-wing-r"></span>
+              <em id="hud-fpm-aoa" class="fpm-aoa">α 0.0°</em>
             </div>
             <div id="hud-low-alt-warn" class="hud-low-alt-warn">⚠ LOW ALT ⚠</div>
           </div>
@@ -61,15 +69,18 @@
         <p class="subtitle">實機版 (FF_Hero) · 3D PBR 外觀驗證器 · Godot 4 管線預檢</p>
         <div id="stats-badge" class="stats-badge">載入模型中…</div>
       </header>
-      <!-- 左下角快速視角列 -->
-      <nav class="hud-views" aria-label="快速視角切換">
-        <button data-view="persp" class="active">透視 3/4</button>
-        <button data-view="top">上視 TOP</button>
-        <button data-view="bottom">下視 BTM</button>
-        <button data-view="left">左側 LEFT</button>
-        <button data-view="right">右側 RIGHT</button>
-        <button data-view="front">前視 FRONT</button>
-        <button data-view="rear">後視 REAR</button>
+      <!-- 左下角快速視角列（依地面停機／空中飛行自動切換最適攝影機組合） -->
+      <nav id="hud-views" class="hud-views" aria-label="快速視角切換">
+        <button data-view="free" data-mode="both" data-ground-label="自由 3/4" data-air-label="自由 Free" class="active" title="滑鼠左鍵 360° 自由環繞，空中自動跟隨戰機位移">自由 3/4</button>
+        <button data-view="persp" data-mode="air" title="機尾平滑尾隨追蹤，右鍵 360° 自由張望放開自動回正">尾隨 Chase</button>
+        <button data-view="flyby" data-mode="air" title="電影級前方預伏飛越掠過視角，自動左右交替切鏡">飛越 Flyby</button>
+        <button data-view="wing" data-mode="air" title="左翼尖視角：俯瞰機鼻、前鴨翼動作與下方地景">機翼 Wing</button>
+        <button data-view="top" data-mode="both">上視 TOP</button>
+        <button data-view="bottom" data-mode="ground">下視 BTM</button>
+        <button data-view="left" data-mode="both">左側 LEFT</button>
+        <button data-view="right" data-mode="ground">右側 RIGHT</button>
+        <button data-view="front" data-mode="both">前視 FRONT</button>
+        <button data-view="rear" data-mode="ground">後視 REAR</button>
       </nav>
       <!-- 右側抽屜式可隱藏控制面板（左緣直向書籤 Tabs） -->
       <aside id="control-panel" class="panel" aria-label="控制面板">
@@ -174,11 +185,14 @@
               <span><kbd>G</kbd> Gear</span>
               <span><kbd>F</kbd> Flaps</span>
               <span><kbd>B</kbd> Airbrake</span>
-              <span><kbd>Space</kbd> 平飛回正</span>
+              <span><kbd>Space</kbd> 拉平姿態</span>
+              <span><kbd>R</kbd> 拉平回原點</span>
+              <span><kbd>右鍵</kbd> 自由張望</span>
             </div>
             <div class="rig-action-row">
-              <button id="btn-rig-center" class="btn-secondary">姿態平飛 (Space)</button>
-              <button id="btn-rig-reset" class="btn-secondary">全部歸零</button>
+              <button id="btn-rig-center" class="btn-secondary" title="保持目前飛行位置，一鍵拉平機身姿態（Space）">姿態拉平</button>
+              <button id="btn-flight-origin" class="btn-secondary accent" title="一鍵拉平機身姿態並回到世界與小地圖原點（快捷鍵 R）">拉平 / 回原點</button>
+              <button id="btn-rig-reset" class="btn-secondary" title="熄火停機並徹底復位回地面停機坪">全部歸零</button>
             </div>
             <label class="slider-row">
               <span><span class="label-text">座艙蓋開啟 <em class="en-label">Canopy</em></span> <strong id="val-canopy">0°</strong></span>
@@ -276,9 +290,9 @@
             <label class="select-row" title="可用右側數字鍵 Num1~3 快速切換，方向鍵保留給飛機飛行控制">
               <span>環境氛圍 <em class="en-label">Num1-3</em></span>
               <select id="ctrl-env">
-                <option value="studio" selected>1. 深色攝影棚</option>
-                <option value="hangar">2. 冷冽機庫</option>
-                <option value="altitude" disabled>3. 戶外空域（需先起飛離地）</option>
+                <option value="studio" selected>1. 深色攝影棚（暗黑棚拍）</option>
+                <option value="hangar">2. 秘密基地跑道（冷灰亮光）</option>
+                <option value="altitude">3. 戶外空域（高空雲海）</option>
               </select>
             </label>
             <label id="cloud-theme-row" class="select-row" title="可用右側數字鍵 Num1~4 快速切換天候與雲層">
@@ -348,7 +362,7 @@
               <span>ETA <strong id="route-eta">--</strong></span>
             </div>
             <div class="route-action-row">
-              <button type="button" id="btn-route-clouds" class="btn-secondary" disabled title="需先起飛離地才可套用高空戰區雲層">套用戰區雲層</button>
+              <button type="button" id="btn-route-clouds" class="btn-secondary" title="切入戶外空域並套用目前戰區專屬天候與雲層">套用戰區雲層</button>
               <button type="button" id="btn-route-cruise" class="btn-secondary accent">啟動航線巡航</button>
             </div>
             <div id="route-waypoints" class="waypoint-list" role="list" aria-label="航點清單"></div>
