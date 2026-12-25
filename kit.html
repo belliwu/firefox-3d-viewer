@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 套件版 (FF_Kit)</title>
-    <script type="module" crossorigin src="./assets/kit-L3wMWRJ4.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-BVAo-Bq7.js">
-    <link rel="stylesheet" crossorigin href="./assets/kit-7jlwSOyu.css">
+    <script type="module" crossorigin src="./assets/kit-CeDd8knU.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rotatePrompt-Bj4kwc-g.js">
+    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-CFvGQTZY.js">
+    <link rel="stylesheet" crossorigin href="./assets/rotatePrompt-BwEJUL9l.css">
+    <link rel="stylesheet" crossorigin href="./assets/kit-M-SYYYDD.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -26,14 +27,6 @@
           <div id="stats-badge" class="stats-badge">載入塑膠零件模型中…</div>
         </div>
       </header>
-
-      <!-- 頂部中央：四大拆裝模式快捷列 -->
-      <nav class="hud-modes" aria-label="拆解與組裝模式">
-        <button data-mode="flat">零件攤平（附圖排版）</button>
-        <button data-mode="exploded">爆炸拆解</button>
-        <button data-mode="step">分步組裝（1–8）</button>
-        <button data-mode="assembled" class="active">完成立體飛機</button>
-      </nav>
 
       <!-- 點選零件檢視浮卡 -->
       <section id="part-card" class="part-card">
@@ -88,12 +81,18 @@
 
           <!-- 分頁 1：拆解與組裝控制 -->
           <section data-pane="assembly" class="pane active">
-            <div class="btn-grid-2">
-              <button data-mode="flat" class="btn-choice">零件攤平</button>
-              <button data-mode="exploded" class="btn-choice">爆炸拆解</button>
-              <button data-mode="step" class="btn-choice">分步組裝</button>
+            <div class="btn-grid-2" role="group" aria-label="組裝順序">
+              <button data-mode="flat" class="btn-choice">
+                <span class="mode-num">1</span>零件攤平
+              </button>
+              <button data-mode="exploded" class="btn-choice">
+                <span class="mode-num">2</span>爆炸拆解
+              </button>
+              <button data-mode="step" class="btn-choice">
+                <span class="mode-num">3</span>分步組裝
+              </button>
               <button data-mode="assembled" class="btn-choice active">
-                完成飛機
+                <span class="mode-num">4</span>完成飛機
               </button>
             </div>
 

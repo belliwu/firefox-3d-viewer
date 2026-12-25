@@ -1,8 +1,8 @@
 {
   "modelName": "MiG-31 Firefox 塑膠樹酯模型套件",
   "totalParts": 33,
-  "totalMeshes": 247,
-  "totalTriangles": 27326,
+  "totalMeshes": 290,
+  "totalTriangles": 34230,
   "dimensionsM": {
     "spanX": 13.34,
     "heightY": 4.97,
@@ -12,27 +12,27 @@
     {
       "step": 1,
       "title": "主機體上殼、機腹龍骨與引擎下殼合模",
-      "desc": "先將核心主機體上殼（含融合翼根邊條與雙垂尾插槽）、長條前機腹龍骨與後段雙引擎下殼精準對位扣合。"
+      "desc": "先將主機體上殼（含收腰背脊、翼根邊條與雙垂尾插槽）、帶中央進氣口的長條機腹龍骨，以及含主輪艙的雙引擎下殼精準對位扣合。"
     },
     {
       "step": 2,
-      "title": "進氣道分流罩、導流隔板與雙渦輪風扇",
-      "desc": "安裝機腹中央進氣分流整流罩、左右 4 片式進氣道導流隔板、24 葉渦輪壓氣機風扇與機背百葉格柵箱。"
+      "title": "上下進氣口與雙渦輪風扇",
+      "desc": "裝入左右 24 葉共用大渦輪，再安裝左右下進氣道唇口與導流隔板，最後從機背蓋上切角方框的雙上進氣口罩。"
     },
     {
       "step": 3,
-      "title": "菱形機鼻、座艙內構與透明座艙罩",
-      "desc": "將座艙浴盆、彈射座椅、前儀表遮光罩裝入前機鼻腔體，插接主機身前端圓筒接口，最後蓋上透明多切面座艙罩。"
+      "title": "稜面機鼻、座艙內構與透明座艙罩",
+      "desc": "將座艙浴盆、彈射座椅與駕駛員、前儀表座裝入稜面機鼻，插接主機身前端圓筒接口，最後蓋上四片窗框的透明座艙罩。"
     },
     {
       "step": 4,
       "title": "雙段後掠主翼、外傾雙垂尾與前鴨翼",
-      "desc": "將帶翼刀與下折翼尖的左右主翼、附尾莢的雙垂尾插榫與左右前鴨翼精準插入機身卡槽，完成三翼面氣動佈局。"
+      "desc": "將帶翼刀、舵面與下折翼尖的左右主翼、斜切頂端的雙垂尾，以及左右前鴨翼精準插入機身卡槽，完成三翼面氣動佈局。"
     },
     {
       "step": 5,
-      "title": "雙聯尾噴口整流罩與可變噴射引擎噴口",
-      "desc": "套上機尾雙聯半圓弧包覆整流罩，並裝入左右 24 瓣魚鱗收斂擴張片引擎尾噴口。"
+      "title": "八角深凹尾罩與可變噴射引擎噴口",
+      "desc": "套上左右獨立的八角深凹尾罩，並裝入左右 24 瓣雙層交錯魚鱗噴口。"
     },
     {
       "step": 6,
@@ -41,13 +41,13 @@
     },
     {
       "step": 7,
-      "title": "機腹感測器、尾部助推環與 4 枚空對空飛彈",
-      "desc": "安裝機腹光電感測盒、檢修整流蓋、6 顆尾部助推／誘餌環，最後於左右掛架掛載 4 枚空對空飛彈。"
+      "title": "機背減速板、噴口下方圓管與 4 枚空對空飛彈",
+      "desc": "安裝機背左右弧形減速板、噴口正下方 6 顆圓管，最後於左右掛架掛載 4 枚空對空飛彈。"
     },
     {
       "step": 8,
       "title": "蘇聯紅星與 CCCP 水貼完裝",
-      "desc": "將藍色水貼紙上的白邊蘇聯紅星與 CCCP 標誌精準貼附於主翼翼尖與雙垂尾外側，完成 MiG-31 Firefox 全機組裝！"
+      "desc": "將白邊蘇聯紅星貼附於主翼翼尖、雙垂尾外側與中央進氣口兩側，CCCP 標誌貼於引擎外側，完成 MiG-31 Firefox 全機組裝！"
     }
   ],
   "parts": [
@@ -55,18 +55,18 @@
       "id": "Part_01_UpperHull",
       "assembledPos": [
         0.0,
-        2.1,
-        2.915
+        2.0775,
+        2.9155
       ],
       "size": [
         3.72,
-        0.96,
-        12.13
+        1.0749,
+        12.1309
       ],
-      "triangles": 1376,
-      "meshCount": 7,
+      "triangles": 3736,
+      "meshCount": 12,
       "code": "A1",
-      "name": "主機體上殼（含翼根邊條與雙垂尾插槽）",
+      "name": "主機體上殼（含收腰背脊、翼根邊條與雙垂尾插槽）",
       "category": "機體核心",
       "step": 1,
       "explode": [
@@ -89,18 +89,18 @@
       "id": "Part_02_BellyKeel",
       "assembledPos": [
         0.0,
-        1.53,
-        0.375
+        1.45,
+        0.25
       ],
       "size": [
-        0.9173,
-        0.4199,
-        14.85
+        0.9357,
+        0.62,
+        15.1
       ],
-      "triangles": 704,
-      "meshCount": 5,
+      "triangles": 1506,
+      "meshCount": 13,
       "code": "A2",
-      "name": "前機身與中央機腹長龍骨（含前輪艙）",
+      "name": "機腹長龍骨（含前輪艙、中央進氣口與感測鏡）",
       "category": "機體核心",
       "step": 1,
       "explode": [
@@ -109,7 +109,7 @@
         -1.0
       ],
       "flatPos": [
-        1.8,
+        5.6,
         3.3
       ],
       "flatRotDeg": [
@@ -123,18 +123,18 @@
       "id": "Part_03_EngineLowerDeck",
       "assembledPos": [
         0.0,
-        1.26,
-        5.71
+        1.1912,
+        5.5587
       ],
       "size": [
-        3.68,
-        0.8,
-        5.82
+        4.6325,
+        1.2575,
+        5.2774
       ],
-      "triangles": 1532,
-      "meshCount": 11,
+      "triangles": 2004,
+      "meshCount": 21,
       "code": "A3",
-      "name": "雙引擎後段下殼（含左右主輪艙）",
+      "name": "雙引擎下殼（含左右主輪艙與腹鰭）",
       "category": "機體核心",
       "step": 1,
       "explode": [
@@ -154,30 +154,30 @@
       "sheetOnly": false
     },
     {
-      "id": "Part_04_IntakeCenterFairing",
+      "id": "Part_04_UpperIntakeHood",
       "assembledPos": [
         0.0,
-        1.5008,
-        1.8
+        2.095,
+        4.1
       ],
       "size": [
-        3.496,
-        0.8376,
-        2.1
+        3.72,
+        0.75,
+        3.0
       ],
-      "triangles": 292,
-      "meshCount": 1,
+      "triangles": 1324,
+      "meshCount": 11,
       "code": "B1",
-      "name": "進氣道中央機腹分流整流罩",
+      "name": "雙上進氣口切角方框罩",
       "category": "進氣與動力",
       "step": 2,
       "explode": [
         0.0,
-        -1.6,
-        -2.8
+        4.6,
+        -0.6
       ],
       "flatPos": [
-        2.4,
+        2.9,
         -0.5
       ],
       "flatRotDeg": [
@@ -190,19 +190,19 @@
     {
       "id": "Part_05L_IntakeSplitter_L",
       "assembledPos": [
-        -1.15,
-        1.5675,
-        2.25
+        -1.14,
+        1.3386,
+        3.1731
       ],
       "size": [
-        1.34,
-        1.415,
-        1.45
+        1.4,
+        0.9572,
+        2.4538
       ],
-      "triangles": 864,
-      "meshCount": 8,
+      "triangles": 312,
+      "meshCount": 4,
       "code": "B2L",
-      "name": "左進氣道多片導流隔板組",
+      "name": "左下進氣道唇口與導流隔板",
       "category": "進氣與動力",
       "step": 2,
       "explode": [
@@ -211,8 +211,8 @@
         -2.5
       ],
       "flatPos": [
-        0.8,
-        -1.9
+        0.6,
+        -2.0
       ],
       "flatRotDeg": [
         0.0,
@@ -224,19 +224,19 @@
     {
       "id": "Part_05R_IntakeSplitter_R",
       "assembledPos": [
-        1.15,
-        1.5675,
-        2.25
+        1.14,
+        1.3386,
+        3.1731
       ],
       "size": [
-        1.34,
-        1.415,
-        1.45
+        1.4,
+        0.9572,
+        2.4538
       ],
-      "triangles": 864,
-      "meshCount": 8,
+      "triangles": 312,
+      "meshCount": 4,
       "code": "B2R",
-      "name": "右進氣道多片導流隔板組",
+      "name": "右下進氣道唇口與導流隔板",
       "category": "進氣與動力",
       "step": 2,
       "explode": [
@@ -245,8 +245,8 @@
         -2.5
       ],
       "flatPos": [
-        0.8,
-        0.9
+        0.6,
+        1.0
       ],
       "flatRotDeg": [
         0.0,
@@ -258,19 +258,19 @@
     {
       "id": "Part_06L_Turbofan_L",
       "assembledPos": [
-        -1.15,
-        1.62,
-        3.045
+        -1.14,
+        1.72,
+        4.52
       ],
       "size": [
-        1.08,
-        1.08,
-        0.33
+        1.34,
+        1.34,
+        0.44
       ],
-      "triangles": 744,
+      "triangles": 792,
       "meshCount": 4,
       "code": "B3L",
-      "name": "左引擎 24 葉渦輪進氣風扇",
+      "name": "左引擎 24 葉共用大渦輪",
       "category": "進氣與動力",
       "step": 2,
       "explode": [
@@ -279,8 +279,8 @@
         -3.8
       ],
       "flatPos": [
-        -2.7,
-        0.7
+        -1.4,
+        -1.5
       ],
       "flatRotDeg": [
         90.0,
@@ -292,19 +292,19 @@
     {
       "id": "Part_06R_Turbofan_R",
       "assembledPos": [
-        1.15,
-        1.62,
-        3.045
+        1.14,
+        1.72,
+        4.52
       ],
       "size": [
-        1.08,
-        1.08,
-        0.33
+        1.34,
+        1.34,
+        0.44
       ],
-      "triangles": 744,
+      "triangles": 792,
       "meshCount": 4,
       "code": "B3R",
-      "name": "右引擎 24 葉渦輪進氣風扇",
+      "name": "右引擎 24 葉共用大渦輪",
       "category": "進氣與動力",
       "step": 2,
       "explode": [
@@ -313,7 +313,7 @@
         -3.8
       ],
       "flatPos": [
-        -1.1,
+        -1.4,
         0.7
       ],
       "flatRotDeg": [
@@ -324,89 +324,21 @@
       "sheetOnly": false
     },
     {
-      "id": "Part_07L_VentGrille_L",
-      "assembledPos": [
-        -1.15,
-        2.4375,
-        3.45
-      ],
-      "size": [
-        0.54,
-        0.145,
-        1.4
-      ],
-      "triangles": 1740,
-      "meshCount": 17,
-      "code": "B4L",
-      "name": "左機背百葉散熱格柵箱",
-      "category": "進氣與動力",
-      "step": 2,
-      "explode": [
-        -2.2,
-        3.2,
-        0.5
-      ],
-      "flatPos": [
-        10.8,
-        4.3
-      ],
-      "flatRotDeg": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "sheetOnly": false
-    },
-    {
-      "id": "Part_07R_VentGrille_R",
-      "assembledPos": [
-        1.15,
-        2.4375,
-        3.45
-      ],
-      "size": [
-        0.54,
-        0.145,
-        1.4
-      ],
-      "triangles": 1740,
-      "meshCount": 17,
-      "code": "B4R",
-      "name": "右機背百葉散熱格柵箱",
-      "category": "進氣與動力",
-      "step": 2,
-      "explode": [
-        2.2,
-        3.2,
-        0.5
-      ],
-      "flatPos": [
-        11.9,
-        4.3
-      ],
-      "flatRotDeg": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "sheetOnly": false
-    },
-    {
       "id": "Part_08_NoseFuselage",
       "assembledPos": [
         0.0,
-        2.0878,
+        2.25,
         -5.885
       ],
       "size": [
         1.24,
-        1.1757,
+        1.22,
         6.27
       ],
-      "triangles": 504,
-      "meshCount": 2,
+      "triangles": 2338,
+      "meshCount": 4,
       "code": "C1",
-      "name": "前機身與菱形座艙機鼻段",
+      "name": "前機身與稜面座艙機鼻段",
       "category": "座艙與機鼻",
       "step": 3,
       "explode": [
@@ -429,16 +361,16 @@
       "id": "Part_09_CockpitTub",
       "assembledPos": [
         0.0,
-        2.315,
-        -7.28
+        2.2375,
+        -7.24
       ],
       "size": [
-        0.76,
-        0.47,
-        1.32
+        0.5,
+        0.485,
+        1.01
       ],
-      "triangles": 1512,
-      "meshCount": 14,
+      "triangles": 572,
+      "meshCount": 13,
       "code": "C2",
       "name": "座艙浴盆與左右控制台",
       "category": "座艙與機鼻",
@@ -462,19 +394,19 @@
     {
       "id": "Part_10_EjectionSeat",
       "assembledPos": [
-        0.0,
-        2.47,
-        -7.085
+        -0.0025,
+        2.3335,
+        -7.0914
       ],
       "size": [
-        0.43,
-        0.62,
-        0.45
+        0.379,
+        0.557,
+        0.5028
       ],
-      "triangles": 540,
-      "meshCount": 5,
+      "triangles": 3148,
+      "meshCount": 27,
       "code": "C3",
-      "name": "飛行員彈射座椅",
+      "name": "彈射座椅與駕駛員",
       "category": "座艙與機鼻",
       "step": 3,
       "explode": [
@@ -497,18 +429,18 @@
       "id": "Part_11_InstrumentPanel",
       "assembledPos": [
         0.0,
-        2.3186,
-        -7.6861
+        2.214,
+        -7.7063
       ],
       "size": [
-        0.56,
-        0.3627,
-        0.5679
+        0.536,
+        0.3327,
+        0.9475
       ],
-      "triangles": 368,
-      "meshCount": 4,
+      "triangles": 380,
+      "meshCount": 11,
       "code": "C4",
-      "name": "前儀表遮光罩與操縱桿",
+      "name": "三瓣前儀表座、顯示器與操縱桿",
       "category": "座艙與機鼻",
       "step": 3,
       "explode": [
@@ -531,18 +463,18 @@
       "id": "Part_12_CanopyClear",
       "assembledPos": [
         0.0,
-        2.4652,
-        -7.375
+        2.6432,
+        -7.4303
       ],
       "size": [
-        0.8956,
-        0.6877,
-        1.5099
+        0.8402,
+        0.4366,
+        1.4257
       ],
-      "triangles": 616,
-      "meshCount": 12,
+      "triangles": 176,
+      "meshCount": 8,
       "code": "C5",
-      "name": "透明多切面座艙罩",
+      "name": "四片窗框透明座艙罩",
       "category": "座艙與機鼻",
       "step": 3,
       "explode": [
@@ -552,7 +484,7 @@
       ],
       "flatPos": [
         -7.4,
-        4.6
+        4.9
       ],
       "flatRotDeg": [
         0.0,
@@ -564,19 +496,19 @@
     {
       "id": "Part_13L_Wing_L",
       "assembledPos": [
-        -4.04,
-        1.592,
-        4.175
+        -4.0445,
+        1.5898,
+        4.105
       ],
       "size": [
-        5.26,
-        1.1361,
-        8.35
+        5.269,
+        1.1403,
+        9.67
       ],
-      "triangles": 452,
-      "meshCount": 5,
+      "triangles": 1052,
+      "meshCount": 9,
       "code": "D1L",
-      "name": "左主翼（含翼刀、下折翼尖與插榫）",
+      "name": "左主翼（含翼刀、襟副翼、下折翼尖與插榫）",
       "category": "機翼與尾翼",
       "step": 4,
       "explode": [
@@ -586,7 +518,7 @@
       ],
       "flatPos": [
         -7.6,
-        -4.4
+        -4.6
       ],
       "flatRotDeg": [
         0.0,
@@ -598,19 +530,19 @@
     {
       "id": "Part_13R_Wing_R",
       "assembledPos": [
-        4.04,
-        1.592,
-        4.175
+        4.0445,
+        1.5898,
+        4.105
       ],
       "size": [
-        5.26,
-        1.1361,
-        8.35
+        5.269,
+        1.1403,
+        9.67
       ],
-      "triangles": 452,
-      "meshCount": 5,
+      "triangles": 1052,
+      "meshCount": 9,
       "code": "D1R",
-      "name": "右主翼（含翼刀、下折翼尖與插榫）",
+      "name": "右主翼（含翼刀、襟副翼、下折翼尖與插榫）",
       "category": "機翼與尾翼",
       "step": 4,
       "explode": [
@@ -620,7 +552,7 @@
       ],
       "flatPos": [
         -7.6,
-        1.5
+        1.2
       ],
       "flatRotDeg": [
         0.0,
@@ -632,19 +564,19 @@
     {
       "id": "Part_14L_VTail_L",
       "assembledPos": [
-        -1.568,
-        3.58,
-        6.2337
+        -1.558,
+        3.6365,
+        6.2741
       ],
       "size": [
-        0.9434,
-        2.78,
-        4.0325
+        0.9194,
+        2.6529,
+        3.9519
       ],
-      "triangles": 292,
-      "meshCount": 3,
+      "triangles": 1000,
+      "meshCount": 7,
       "code": "D2L",
-      "name": "左外傾垂直尾翼（含尾莢與插榫）",
+      "name": "左外傾斜頂垂直尾翼（含方向舵、尾莢與插榫）",
       "category": "機翼與尾翼",
       "step": 4,
       "explode": [
@@ -654,7 +586,7 @@
       ],
       "flatPos": [
         -7.2,
-        -7.8
+        -9.0
       ],
       "flatRotDeg": [
         0.0,
@@ -666,19 +598,19 @@
     {
       "id": "Part_14R_VTail_R",
       "assembledPos": [
-        1.568,
-        3.58,
-        6.2337
+        1.558,
+        3.6365,
+        6.2741
       ],
       "size": [
-        0.9434,
-        2.78,
-        4.0325
+        0.9194,
+        2.6529,
+        3.9519
       ],
-      "triangles": 292,
-      "meshCount": 3,
+      "triangles": 1000,
+      "meshCount": 7,
       "code": "D2R",
-      "name": "右外傾垂直尾翼（含尾莢與插榫）",
+      "name": "右外傾斜頂垂直尾翼（含方向舵、尾莢與插榫）",
       "category": "機翼與尾翼",
       "step": 4,
       "explode": [
@@ -700,16 +632,16 @@
     {
       "id": "Part_15L_Canard_L",
       "assembledPos": [
-        -1.11,
-        2.0007,
+        -1.125,
+        1.9992,
         -5.165
       ],
       "size": [
-        1.54,
-        0.1486,
+        1.51,
+        0.1456,
         1.57
       ],
-      "triangles": 104,
+      "triangles": 220,
       "meshCount": 2,
       "code": "D3L",
       "name": "左前鴨翼（Canard）",
@@ -734,16 +666,16 @@
     {
       "id": "Part_15R_Canard_R",
       "assembledPos": [
-        1.11,
-        2.0007,
+        1.125,
+        1.9992,
         -5.165
       ],
       "size": [
-        1.54,
-        0.1486,
+        1.51,
+        0.1456,
         1.57
       ],
-      "triangles": 104,
+      "triangles": 220,
       "meshCount": 2,
       "code": "D3R",
       "name": "右前鴨翼（Canard）",
@@ -766,21 +698,21 @@
       "sheetOnly": false
     },
     {
-      "id": "Part_16_NozzleShroud",
+      "id": "Part_16_RearShroud",
       "assembledPos": [
         0.0,
         1.66,
-        8.565
+        8.3818
       ],
       "size": [
-        3.62,
-        1.32,
-        0.43
+        3.679,
+        1.5193,
+        0.9164
       ],
-      "triangles": 2348,
-      "meshCount": 19,
+      "triangles": 1988,
+      "meshCount": 8,
       "code": "E1",
-      "name": "雙聯尾噴口包覆整流罩",
+      "name": "左右八角深凹尾罩",
       "category": "噴口與尾段",
       "step": 5,
       "explode": [
@@ -802,19 +734,19 @@
     {
       "id": "Part_17L_Nozzle_L",
       "assembledPos": [
-        -1.15,
-        1.66,
-        8.86
+        -1.14,
+        1.79,
+        8.71
       ],
       "size": [
-        1.204,
-        1.204,
-        0.72
+        0.972,
+        0.972,
+        0.82
       ],
-      "triangles": 844,
-      "meshCount": 4,
+      "triangles": 1448,
+      "meshCount": 6,
       "code": "E2L",
-      "name": "左引擎可變魚鱗尾噴口",
+      "name": "左引擎 24 瓣雙層交錯尾噴口",
       "category": "噴口與尾段",
       "step": 5,
       "explode": [
@@ -836,19 +768,19 @@
     {
       "id": "Part_17R_Nozzle_R",
       "assembledPos": [
-        1.15,
-        1.66,
-        8.86
+        1.14,
+        1.79,
+        8.71
       ],
       "size": [
-        1.204,
-        1.204,
-        0.72
+        0.972,
+        0.972,
+        0.82
       ],
-      "triangles": 844,
-      "meshCount": 4,
+      "triangles": 1448,
+      "meshCount": 6,
       "code": "E2R",
-      "name": "右引擎可變魚鱗尾噴口",
+      "name": "右引擎 24 瓣雙層交錯尾噴口",
       "category": "噴口與尾段",
       "step": 5,
       "explode": [
@@ -872,14 +804,14 @@
       "assembledPos": [
         0.0,
         0.77,
-        -4.5034
+        -4.5031
       ],
       "size": [
         0.396,
         1.54,
-        0.7932
+        0.7938
       ],
-      "triangles": 1056,
+      "triangles": 1200,
       "meshCount": 10,
       "code": "F1",
       "name": "前起落架支柱與雙前輪總成",
@@ -904,16 +836,16 @@
     {
       "id": "Part_19L_MainGear_L",
       "assembledPos": [
-        -1.4756,
+        -1.4757,
         0.5634,
         3.8258
       ],
       "size": [
-        0.6438,
+        0.6436,
         1.1268,
         0.8484
       ],
-      "triangles": 588,
+      "triangles": 716,
       "meshCount": 6,
       "code": "F2L",
       "name": "左主起落架支柱與主輪胎",
@@ -938,16 +870,16 @@
     {
       "id": "Part_19R_MainGear_R",
       "assembledPos": [
-        1.4756,
+        1.4757,
         0.5634,
         3.8258
       ],
       "size": [
-        0.6438,
+        0.6436,
         1.1268,
         0.8484
       ],
-      "triangles": 588,
+      "triangles": 716,
       "meshCount": 6,
       "code": "F2R",
       "name": "右主起落架支柱與主輪胎",
@@ -973,18 +905,18 @@
       "id": "Part_20_GearDoors",
       "assembledPos": [
         0.0,
-        0.94,
-        -0.34
+        0.943,
+        -0.323
       ],
       "size": [
-        3.725,
-        1.0,
-        9.58
+        3.72,
+        0.994,
+        9.614
       ],
-      "triangles": 720,
-      "meshCount": 8,
+      "triangles": 332,
+      "meshCount": 5,
       "code": "F3",
-      "name": "前後輪艙門與液壓連桿組",
+      "name": "前後輪艙門與液壓作動桿",
       "category": "起落架系統",
       "step": 6,
       "explode": [
@@ -1004,27 +936,27 @@
       "sheetOnly": false
     },
     {
-      "id": "Part_21_SensorFairings",
+      "id": "Part_21_TailTubes",
       "assembledPos": [
         0.0,
-        1.935,
-        1.01
+        1.095,
+        8.43
       ],
       "size": [
-        1.04,
-        1.51,
-        15.34
+        2.976,
+        0.176,
+        0.74
       ],
-      "triangles": 1632,
-      "meshCount": 14,
+      "triangles": 1512,
+      "meshCount": 12,
       "code": "G1",
-      "name": "機腹感測器盒、檢修板與 6 顆尾部助推環",
+      "name": "噴口下方 6 顆圓管",
       "category": "細節與武裝",
       "step": 7,
       "explode": [
         0.0,
-        4.2,
-        3.8
+        -1.6,
+        6.4
       ],
       "flatPos": [
         -11.4,
@@ -1049,7 +981,7 @@
         0.445,
         2.15
       ],
-      "triangles": 1428,
+      "triangles": 724,
       "meshCount": 15,
       "code": "G2L",
       "name": "左側雙聯掛架與空對空飛彈 ×2",
@@ -1083,7 +1015,7 @@
         0.445,
         2.15
       ],
-      "triangles": 1428,
+      "triangles": 724,
       "meshCount": 15,
       "code": "G2R",
       "name": "右側雙聯掛架與空對空飛彈 ×2",
@@ -1097,6 +1029,74 @@
       "flatPos": [
         12.0,
         8.0
+      ],
+      "flatRotDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetOnly": false
+    },
+    {
+      "id": "Part_07L_SpeedBrake_L",
+      "assembledPos": [
+        -0.255,
+        2.449,
+        -0.3
+      ],
+      "size": [
+        0.29,
+        0.2294,
+        0.96
+      ],
+      "triangles": 500,
+      "meshCount": 7,
+      "code": "G3L",
+      "name": "左機背弧形減速板",
+      "category": "細節與武裝",
+      "step": 7,
+      "explode": [
+        -1.2,
+        4.2,
+        -1.6
+      ],
+      "flatPos": [
+        10.8,
+        5.2
+      ],
+      "flatRotDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetOnly": false
+    },
+    {
+      "id": "Part_07R_SpeedBrake_R",
+      "assembledPos": [
+        0.255,
+        2.449,
+        -0.3
+      ],
+      "size": [
+        0.29,
+        0.2294,
+        0.96
+      ],
+      "triangles": 500,
+      "meshCount": 7,
+      "code": "G3R",
+      "name": "右機背弧形減速板",
+      "category": "細節與武裝",
+      "step": 7,
+      "explode": [
+        1.2,
+        4.2,
+        -1.6
+      ],
+      "flatPos": [
+        11.9,
+        5.2
       ],
       "flatRotDeg": [
         0.0,
@@ -1143,18 +1143,18 @@
       "id": "Part_23_Decals",
       "assembledPos": [
         0.0,
-        2.8238,
-        6.485
+        2.7409,
+        3.3098
       ],
       "size": [
-        12.1652,
-        2.8207,
-        1.95
+        11.9494,
+        2.9387,
+        8.4685
       ],
-      "triangles": 12,
-      "meshCount": 6,
+      "triangles": 484,
+      "meshCount": 14,
       "code": "H1",
-      "name": "蘇聯紅星 ×4 與 CCCP 機身水貼",
+      "name": "蘇聯紅星 ×6 與 CCCP ×2 機身水貼",
       "category": "水貼完裝",
       "step": 8,
       "explode": [

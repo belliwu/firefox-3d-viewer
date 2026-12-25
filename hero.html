@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
-    <script type="module" crossorigin src="./assets/hero-ChCfOzdW.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-BVAo-Bq7.js">
-    <link rel="stylesheet" crossorigin href="./assets/hero-D8FPSdBF.css">
+    <script type="module" crossorigin src="./assets/hero-Cm3XNM8L.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rotatePrompt-Bj4kwc-g.js">
+    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-CFvGQTZY.js">
+    <link rel="stylesheet" crossorigin href="./assets/rotatePrompt-BwEJUL9l.css">
+    <link rel="stylesheet" crossorigin href="./assets/hero-B6pi4lNu.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -72,7 +73,15 @@
       <!-- 頂部常駐極簡氣動數值膠囊（不遮擋中央戰機，自動避讓右側控制面板並支援響應式） -->
       <div id="aero-status-bar" class="aero-hud-pills" aria-label="即時氣動數值">
         <span id="aero-pill-speed" class="aero-pill">0 km/h · M0.00</span>
-        <span id="aero-pill-alt" class="aero-pill">0 m · +0 m/s</span>
+        <span id="aero-pill-alt" class="aero-pill" title="高度表：長針一圈 1,000 公尺、短針一圈 10,000 公尺">
+          <svg class="altimeter" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10.5" />
+            <path class="altimeter-ticks" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" />
+            <path id="altimeter-short" class="altimeter-short" d="M12 13V7" />
+            <path id="altimeter-long" class="altimeter-long" d="M12 14V3.5" />
+          </svg>
+          <span class="altimeter-label">高度</span><span id="altimeter-value">0 m</span><span id="altimeter-rate" class="altimeter-rate">+0 m/s</span>
+        </span>
         <span id="aero-pill-g" class="aero-pill aero-pill-g">1.0 G</span>
       </div>
       <!-- 右上角 Xbox 手把連線徽章（位於氣動膠囊下方，自動避開右側面板與書籤） -->
@@ -94,8 +103,8 @@
       </nav>
       <!-- 右側抽屜式可隱藏控制面板（左緣直向書籤 Tabs） -->
       <aside id="control-panel" class="panel" aria-label="控制面板">
-        <nav class="panel-edge-rail" role="tablist" aria-orientation="vertical" aria-label="功能分頁書籤">
-          <button id="panel-toggle" class="panel-toggle-btn" title="收合右側控制面板" aria-expanded="true">
+        <nav id="panel-edge-rail" class="panel-edge-rail" role="tablist" aria-orientation="vertical" aria-label="功能分頁書籤">
+          <button id="panel-toggle" class="panel-toggle-btn" title="收合控制面板" aria-expanded="true">
             <span class="handle-arrow">›</span>
           </button>
           <button type="button" role="tab" data-tab="rig" data-title="基本飛行" class="edge-tab tab-btn active" aria-selected="true">
@@ -367,10 +376,10 @@
             </label>
             <!-- 低空 3D 風景模式（貼海動態海浪 / 貼地雪山地形） -->
             <div class="clearance-control">
-              <label><input type="checkbox" class="hold-clearance" /> 低空定高</label>
-              <span class="actual-clearance">待進入低空</span>
+              <label><input type="checkbox" class="hold-clearance" /> 空中定高</label>
+              <span class="actual-clearance">待升空</span>
               <label class="slider-row">
-                <span>離地／海面 <strong>15 m</strong></span>
+                <span><span class="clearance-label">離地／海面</span> <strong>15 m</strong></span>
                 <input class="target-clearance" type="range" min="9" max="150" value="15" step="1" />
               </label>
             </div>
@@ -386,13 +395,14 @@
 
           <!-- 分頁 5：地圖路由與空戰預備 -->
           <section data-pane="route" class="pane">
-            <label class="select-row" title="可用右側數字鍵 Num1~4 快速切換戰區">
-              <span>作戰戰區 <em class="en-label">Num1-4</em></span>
+            <label class="select-row" title="可用右側數字鍵 Num1~5 快速切換戰區">
+              <span>作戰戰區 <em class="en-label">Num1-5</em></span>
               <select id="ctrl-theater">
                 <option value="bilyarsk" selected>1. 蘇聯 Bilyarsk 基地</option>
                 <option value="arctic">2. 北極冰原／巴倫支海</option>
                 <option value="thule">3. 格陵蘭 Thule 基地</option>
                 <option value="pacific">4. 白令海峽／北太平洋</option>
+                <option value="taichung">5. 台中清泉崗基地</option>
               </select>
             </label>
             <p id="route-subtitle" class="hint">第一幕起飛突圍 · 烏拉爾山脈貼地雪山規避雷達（54.98°N → 64.50°N）</p>
@@ -416,16 +426,20 @@
               <span>ETA <strong id="route-eta">--</strong></span>
             </div>
             <div class="clearance-control">
-              <label><input type="checkbox" class="hold-clearance" /> 低空定高</label>
-              <span class="actual-clearance">待進入低空</span>
+              <label><input type="checkbox" class="hold-clearance" /> 空中定高</label>
+              <span class="actual-clearance">待升空</span>
               <label class="slider-row">
-                <span>離地／海面 <strong>15 m</strong></span>
+                <span><span class="clearance-label">離地／海面</span> <strong>15 m</strong></span>
                 <input class="target-clearance" type="range" min="9" max="150" value="15" step="1" />
               </label>
             </div>
+            <div class="route-mode-row" role="group" aria-label="路由模式">
+              <button type="button" id="btn-route-auto" class="route-mode-btn auto" aria-pressed="false" title="從目前位置轉向下一個航點並自動飛完航線"><span class="route-mode-lamp" aria-hidden="true"></span>自動路由</button>
+              <button type="button" id="btn-route-manual" class="route-mode-btn manual active" aria-pressed="true" title="解除自動導航，改由手動操縱"><span class="route-mode-lamp" aria-hidden="true"></span>手動路由</button>
+            </div>
             <div class="route-action-row">
               <button type="button" id="btn-route-clouds" class="btn-secondary" title="切入戶外空域並同步套用目前戰區的雲層主題與 3D 貼地／貼海地形">套用戰區環境</button>
-              <button type="button" id="btn-route-cruise" class="btn-secondary accent" title="啟動或解除戰區自動導航巡航（手動飛控時自動解除）">啟動航線巡航</button>
+              <button type="button" id="btn-route-cruise" class="btn-secondary accent" title="回到 WP-01 重新開始整段自動巡航；巡航中再按一次解除">啟動航線巡航</button>
             </div>
             <div id="route-waypoints" class="waypoint-list" role="list" aria-label="航點清單"></div>
             <p class="hint">此分頁專注於航線導航與真實衛星地理路由；敵機與防空雷達搜索將獨立於「雷達搜索」分頁。</p>
