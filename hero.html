@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
-    <script type="module" crossorigin src="./assets/hero-BMWaMsvl.js"></script>
+    <script type="module" crossorigin src="./assets/hero-DLKyyj5p.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-B-nGUVP9.js">
-    <link rel="stylesheet" crossorigin href="./assets/hero-Z0U_azcD.css">
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-DO9ZPQfM.js">
+    <link rel="stylesheet" crossorigin href="./assets/hero-BsnYUzu1.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -136,6 +136,27 @@
                   Pitch <strong id="tel-pitch">0°</strong> · Roll <strong id="tel-roll">0°</strong> · Yaw <strong id="tel-yaw">0°</strong>
                 </span>
               </div>
+              <!-- 油門推桿上方：精簡唯讀氣動即時狀態（開發測試對照） -->
+              <div class="aero-status-card" aria-label="氣動即時狀態">
+                <div class="aero-status-head">
+                  <span>氣動即時狀態</span>
+                  <span class="en-label">Aero Telemetry</span>
+                </div>
+                <div class="aero-status-grid">
+                  <div class="aero-stat-cell">
+                    <span class="aero-stat-label">大氣密度</span>
+                    <strong id="aero-density" class="aero-stat-val">100%</strong>
+                  </div>
+                  <div class="aero-stat-cell">
+                    <span class="aero-stat-label">升力狀態</span>
+                    <strong id="aero-lift-status" class="aero-stat-val ok">正常</strong>
+                  </div>
+                  <div class="aero-stat-cell">
+                    <span class="aero-stat-label">即時過載</span>
+                    <strong id="aero-gload" class="aero-stat-val">1.0 G</strong>
+                  </div>
+                </div>
+              </div>
               <!-- 2. 油門推力（含 50% 紅色指標線：以下為無焰熱浪區，以上為可見火焰／後燃區）＋ 合併動作組 -->
               <label class="slider-row">
                 <span><span class="label-text">油門推力 <em class="en-label">Throttle · +/-</em></span> <strong id="val-throttle">0%</strong></span>
@@ -236,27 +257,6 @@
               <span><span class="label-text">機背減速板 <em class="en-label">Airbrake · B</em></span> <strong id="val-speedbrake">0°</strong></span>
               <input id="ctrl-speedbrake" type="range" min="0" max="55" value="0" step="1" />
             </label>
-            <!-- 基本飛行分頁底部：精簡唯讀氣動即時狀態（開發測試對照） -->
-            <div class="aero-status-card" aria-label="氣動即時狀態">
-              <div class="aero-status-head">
-                <span>氣動即時狀態</span>
-                <span class="en-label">Aero Telemetry</span>
-              </div>
-              <div class="aero-status-grid">
-                <div class="aero-stat-cell">
-                  <span class="aero-stat-label">大氣密度</span>
-                  <strong id="aero-density" class="aero-stat-val">100%</strong>
-                </div>
-                <div class="aero-stat-cell">
-                  <span class="aero-stat-label">升力狀態</span>
-                  <strong id="aero-lift-status" class="aero-stat-val ok">正常</strong>
-                </div>
-                <div class="aero-stat-cell">
-                  <span class="aero-stat-label">即時過載</span>
-                  <strong id="aero-gload" class="aero-stat-val">1.0 G</strong>
-                </div>
-              </div>
-            </div>
           </section>
 
           <!-- 分頁 2：正投影與作者插圖疊圖 -->
@@ -474,6 +474,6 @@
         <div class="spinner"></div>
         <p id="loading-text">正在載入 firefox_high.glb（88.8k tris + PBR 貼圖）…</p>
       </div>
-    </div>
+    </div>
   </body>
 </html>
