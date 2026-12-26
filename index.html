@@ -4,11 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
+    <!-- 加入主畫面後以無網址列的全螢幕開啟；iPhone Safari 沒有網頁全螢幕，只能靠這個 -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Firefox" />
+    <meta name="theme-color" content="#0c121c" />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸)</title>
-    <script type="module" crossorigin src="./assets/main-9pIHNo-M.js"></script>
+    <script type="module" crossorigin src="./assets/main-yGv5Wp3x.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rotatePrompt-Bj4kwc-g.js">
     <link rel="stylesheet" crossorigin href="./assets/rotatePrompt-BwEJUL9l.css">
-    <link rel="stylesheet" crossorigin href="./assets/main-CKU1zdIh.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-CCmtbfx7.css">
   </head>
   <body>
     <div class="shell-root">
@@ -57,7 +64,12 @@
           </button>
         </nav>
 
-        <div class="shell-credit">創作：伍孝章</div>
+        <div class="shell-actions">
+          <button type="button" id="btn-fullscreen" class="shell-fullscreen" aria-pressed="false" hidden>
+            全螢幕
+          </button>
+          <div class="shell-credit">創作：伍孝章</div>
+        </div>
       </header>
 
       <main class="shell-stage">
