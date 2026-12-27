@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
-    <script type="module" crossorigin src="./assets/hero-5EOBKro4.js"></script>
+    <script type="module" crossorigin src="./assets/hero-C9Udebiv.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rotatePrompt-Bj4kwc-g.js">
-    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-CIuq_DCl.js">
+    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-D9aHDBp5.js">
     <link rel="stylesheet" crossorigin href="./assets/rotatePrompt-BwEJUL9l.css">
-    <link rel="stylesheet" crossorigin href="./assets/hero-BSZLn7Hz.css">
+    <link rel="stylesheet" crossorigin href="./assets/hero-DgxgKOk0.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -28,7 +28,6 @@
           <div id="hud-warning" class="hud-warning"></div>
           <div id="hud-route" class="hud-route">
             <strong id="hud-route-name" class="hud-route-name"></strong>
-            <button type="button" id="hud-route-auto" class="hud-route-auto" aria-pressed="false" title="開啟或解除自動導航（快捷鍵 A 開啟）">自動導航關閉</button>
             <div class="hud-route-data">
               <span>距離 <strong id="hud-route-distance"></strong></span>
               <span class="hud-route-eta">剩餘 <strong id="hud-route-eta"></strong></span>
@@ -36,7 +35,9 @@
               <span class="hud-route-steer">修正 <strong id="hud-route-steer"></strong></span>
             </div>
           </div>
-          <div id="hud-sets" class="hud-sets" role="group" aria-label="切換 MFD 配置"></div>
+          <div id="hud-sets" class="hud-sets" role="group" aria-label="自動導航與 MFD 配置">
+            <button type="button" id="hud-auto-nav" class="hud-auto-nav" aria-pressed="false" title="開啟或解除自動導航（快捷鍵 A 開啟）">自動導航</button>
+          </div>
         </div>
         <div id="mfd-right" class="mfd-column"></div>
       </div>
@@ -214,6 +215,7 @@
               <span><kbd>H</kbd> 收合側欄</span>
               <span><kbd>A</kbd> 自動導航</span>
               <span><kbd>N/Shift+N</kbd> 導航點</span>
+              <span><kbd>T</kbd> 鎖定目標</span>
               <span><kbd>G/F/B/W</kbd> 機構/煞車</span>
             </div>
             <div class="rig-action-row">
@@ -421,7 +423,7 @@
               <button type="button" id="btn-route-cruise" class="btn-secondary accent" title="從目前位置接續航線自動巡航（在地面時由 WP-01 出發）；巡航中再按一次解除">啟動航線巡航</button>
             </div>
             <div id="route-waypoints" class="waypoint-list" role="list" aria-label="航點清單"></div>
-            <p class="hint">此分頁專注於航線導航與真實衛星地理路由；敵機與防空雷達搜索將獨立於「雷達搜索」分頁。</p>
+            <p class="hint">此分頁專注於航線導航與真實衛星地理路由；敵機、雷達站與船艦顯示於「航電HUD」的雷達 MFD（按鍵 3）。</p>
           </section>
 
           <!-- 分頁 6：航電 HUD（獨立分頁） -->
@@ -429,10 +431,6 @@
             <div class="toggle-row">
               <label>火狐狸綠色線框 HUD</label>
               <button id="btn-hud-toggle" class="pill">關閉</button>
-            </div>
-            <div class="toggle-row" title="將戰區 GPS 航點即時投影為 3D 空中導航光柱與航路連線">
-              <label>3D 空中航路光柱</label>
-              <button id="btn-airway-beacons" class="pill">關閉</button>
             </div>
             <div class="voice-switch" role="group" aria-label="航電 HUD 設定">
               <button type="button" data-avionics-tab="mfd" class="active" aria-pressed="true">MFD 配置</button>
