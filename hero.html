@@ -5,63 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
-    <script type="module" crossorigin src="./assets/hero-Cw9cgSHn.js"></script>
+    <script type="module" crossorigin src="./assets/hero-OWiogR1F.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rotatePrompt-Bj4kwc-g.js">
-    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-C4OL0nZM.js">
+    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-CIuq_DCl.js">
     <link rel="stylesheet" crossorigin href="./assets/rotatePrompt-BwEJUL9l.css">
-    <link rel="stylesheet" crossorigin href="./assets/hero-BBZsVW9H.css">
+    <link rel="stylesheet" crossorigin href="./assets/hero-BSZLn7Hz.css">
   </head>
   <body>
     <div id="viewport-root">
       <canvas id="gl-canvas"></canvas>
-      <!-- 1982 火狐狸復古綠色線框航電 HUD 疊加層（預設關閉，僅於「航電HUD」分頁開啟且不阻擋滑鼠操作） -->
-      <div id="firefox-hud" class="firefox-hud" aria-hidden="true">
-        <div class="hud-top-bar">
-          <span class="hud-tag">MIG-31 FIREFOX · AVIONICS</span>
-          <div class="hud-hdg-box">
-            <span class="hud-hdg-label">HDG</span>
-            <strong id="hud-hdg-val">045°</strong>
+      <!-- 航電 HUD 疊加層（預設關閉）：左右各兩格 MFD，中央為飛行符號、警告與航線條 -->
+      <div id="firefox-hud" class="firefox-hud" role="group" aria-label="航電 HUD">
+        <div id="mfd-left" class="mfd-column"></div>
+        <div class="hud-center">
+          <div id="hud-heading" class="hud-heading" aria-hidden="true"></div>
+          <div class="hud-symbology" aria-hidden="true">
+            <div id="hud-speed" class="hud-tape"></div>
+            <div id="hud-attitude" class="hud-attitude"></div>
+            <div id="hud-altitude" class="hud-tape"></div>
           </div>
-          <span id="hud-mode-tag" class="hud-tag">STBY</span>
-        </div>
-        <div class="hud-center-grid">
-          <div class="hud-tape hud-tape-left">
-            <span class="hud-tape-title">IAS / MACH</span>
-            <strong id="hud-spd-val">0</strong>
-            <span class="hud-tape-unit">KM/H</span>
-            <div id="hud-mach-val" class="hud-sub-val">M 0.00</div>
-          </div>
-          <div class="hud-boresight-wrap">
-            <div id="hud-pitch-ladder" class="hud-pitch-ladder">
-              <div class="pitch-line"><span>+10</span><i></i><i></i><span>+10</span></div>
-              <div class="pitch-line pitch-horizon"><span>0</span><i></i><i></i><span>0</span></div>
-              <div class="pitch-line pitch-neg"><span>-10</span><i></i><i></i><span>-10</span></div>
+          <!-- 所有飛機警告共用的位置，一次顯示最優先的一項 -->
+          <div id="hud-warning" class="hud-warning"></div>
+          <div id="hud-route" class="hud-route">
+            <strong id="hud-route-name" class="hud-route-name"></strong>
+            <button type="button" id="hud-route-auto" class="hud-route-auto" aria-pressed="false" title="開啟或解除自動導航（快捷鍵 A 開啟）">自動導航關閉</button>
+            <div class="hud-route-data">
+              <span>距離 <strong id="hud-route-distance"></strong></span>
+              <span class="hud-route-eta">剩餘 <strong id="hud-route-eta"></strong></span>
+              <span class="hud-route-bearing">方位 <strong id="hud-route-bearing"></strong></span>
+              <span class="hud-route-steer">修正 <strong id="hud-route-steer"></strong></span>
             </div>
-            <div class="hud-waterline" title="機頭基準線（Boresight / Waterline）">
-              <span></span><b></b><span></span>
-            </div>
-            <!-- 速度矢量標（Flight Path Marker / Velocity Vector）：指示戰機質心實際飛行方向 -->
-            <div id="hud-fpm" class="hud-fpm" title="速度矢量標（Flight Path Marker）">
-              <span class="fpm-wing fpm-wing-l"></span>
-              <span class="fpm-ring"></span>
-              <span class="fpm-fin"></span>
-              <span class="fpm-wing fpm-wing-r"></span>
-              <em id="hud-fpm-aoa" class="fpm-aoa">α 0.0°</em>
-            </div>
-            <div id="hud-low-alt-warn" class="hud-low-alt-warn">⚠ LOW ALT ⚠</div>
           </div>
-          <div class="hud-tape hud-tape-right">
-            <span class="hud-tape-title">RADALT</span>
-            <strong id="hud-radalt-val">0</strong>
-            <span class="hud-tape-unit">M AGL</span>
-            <div id="hud-alt-val" class="hud-sub-val">BARO 0 m</div>
-          </div>
+          <div id="hud-sets" class="hud-sets" role="group" aria-label="切換 MFD 配置"></div>
         </div>
-        <div class="hud-bottom-bar">
-          <span>WPT <strong id="hud-wpt-code">WP-02</strong></span>
-          <span>DIST <strong id="hud-wpt-dist">-- km</strong></span>
-          <span>BRG <strong id="hud-wpt-brg">---°</strong></span>
-        </div>
+        <div id="mfd-right" class="mfd-column"></div>
       </div>
       <!-- 正投影參考插圖半透明疊圖層（獨立於 WebGL Canvas，可調透明度與比例微調） -->
       <img id="ref-overlay" alt="參考插圖疊圖" />
@@ -235,6 +212,8 @@
               <span><kbd>V</kbd> 視角</span>
               <span><kbd>R</kbd> 一鍵改平</span>
               <span><kbd>H</kbd> 收合側欄</span>
+              <span><kbd>A</kbd> 自動導航</span>
+              <span><kbd>N/Shift+N</kbd> 導航點</span>
               <span><kbd>G/F/B/W</kbd> 機構/煞車</span>
             </div>
             <div class="rig-action-row">
@@ -434,7 +413,7 @@
               </label>
             </div>
             <div class="route-mode-row" role="group" aria-label="路由模式">
-              <button type="button" id="btn-route-auto" class="route-mode-btn auto" aria-pressed="false" title="從目前位置轉向下一個航點並自動飛完航線"><span class="route-mode-lamp" aria-hidden="true"></span>自動路由</button>
+              <button type="button" id="btn-route-auto" class="route-mode-btn auto" aria-pressed="false" title="從目前位置轉向目前導航點並自動飛完航線（快捷鍵 A；N／Shift+N 切換導航點）"><span class="route-mode-lamp" aria-hidden="true"></span>自動導航 <kbd>A</kbd></button>
               <button type="button" id="btn-route-manual" class="route-mode-btn manual active" aria-pressed="true" title="解除自動導航，改由手動操縱"><span class="route-mode-lamp" aria-hidden="true"></span>手動路由</button>
             </div>
             <div class="route-action-row">
@@ -455,35 +434,62 @@
               <label>3D 空中航路光柱</label>
               <button id="btn-airway-beacons" class="pill">關閉</button>
             </div>
-            <label class="slider-row">
-              <span><span class="label-text">低空警戒高度 <em class="en-label">LOW ALT</em></span> <strong id="val-low-alt-warn">30 m</strong></span>
-              <input id="ctrl-low-alt-warn" type="range" min="10" max="150" value="30" step="5" />
-            </label>
-            <div class="avionics-card">
-              <div class="avionics-card-head">
-                <span>即時航電遙測</span>
-                <span id="av-low-alt-status" class="av-status-badge">SAFE</span>
-              </div>
-              <div class="avionics-grid">
-                <div class="av-cell">
-                  <span class="av-label">離地高度 RADALT</span>
-                  <strong id="av-radalt">0 m</strong>
-                </div>
-                <div class="av-cell">
-                  <span class="av-label">磁航向 HDG</span>
-                  <strong id="av-hdg">045°</strong>
-                </div>
-                <div class="av-cell">
-                  <span class="av-label">下一導航點 WPT</span>
-                  <strong id="av-wpt-code">WP-02</strong>
-                </div>
-                <div class="av-cell">
-                  <span class="av-label">WPT 距離 / 方位</span>
-                  <strong id="av-wpt-nav">-- km · ---°</strong>
-                </div>
-              </div>
+            <div class="voice-switch" role="group" aria-label="航電 HUD 設定">
+              <button type="button" data-avionics-tab="mfd" class="active" aria-pressed="true">MFD 配置</button>
+              <button type="button" data-avionics-tab="voice" aria-pressed="false">語音播報</button>
             </div>
-            <p class="hint">低空貼海／貼地飛行時，若 RADALT 低於警戒高度，主畫面 HUD 中央將觸發紅色 LOW ALT 閃爍警報。</p>
+            <div data-avionics-pane="mfd" class="avionics-pane">
+              <div id="mfd-sets" class="mfd-sets" role="group" aria-label="MFD 配置組"></div>
+              <div class="voice-switch">
+                <button type="button" id="btn-mfd-group">一鍵群組</button>
+                <button type="button" id="btn-mfd-reset">恢復預設</button>
+              </div>
+              <p id="mfd-hint" class="hint" role="status"></p>
+              <div id="mfd-grid" class="mfd-grid"></div>
+              <div>
+                <p class="hint">未使用的 MFD</p>
+                <div id="mfd-unused" class="mfd-unused"></div>
+              </div>
+              <label class="slider-row">
+                <span><span class="label-text">MFD 底色</span> <strong id="val-mfd-glass"></strong></span>
+                <input id="ctrl-mfd-glass" type="range" step="1" />
+              </label>
+            </div>
+            <div data-avionics-pane="voice" class="avionics-pane" hidden>
+              <div class="select-row">
+                <label for="ctrl-voice-lang">播報語言</label>
+                <select id="ctrl-voice-lang"></select>
+              </div>
+              <div>
+                <div class="toggle-row">
+                  <label>導航點播報</label>
+                  <button type="button" id="btn-voice-nav" class="pill">開啟</button>
+                </div>
+                <p class="hint">只播報戰區進入點，區內其他航點不播</p>
+              </div>
+              <div class="toggle-row">
+                <label>警告語音</label>
+                <button type="button" id="btn-voice-alarm" class="pill">開啟</button>
+              </div>
+              <div class="voice-switch" role="group" aria-label="語音清單">
+                <button type="button" data-voice-group="nav">戰區進入點</button>
+                <button type="button" data-voice-group="alarm">警告</button>
+              </div>
+              <label id="low-alt-warn-row" class="slider-row" hidden>
+                <span><span class="label-text">低空警戒高度 <em class="en-label">LOW ALT</em></span> <strong id="val-low-alt-warn">30 m</strong></span>
+                <input id="ctrl-low-alt-warn" type="range" min="10" max="150" value="30" step="5" />
+              </label>
+              <div>
+                <p id="voice-source-label" class="hint"></p>
+                <div class="voice-switch" role="group" aria-labelledby="voice-source-label">
+                  <button type="button" data-voice-source="system">系統語音</button>
+                  <button type="button" data-voice-source="file">預錄音檔</button>
+                </div>
+              </div>
+              <div id="voice-list" class="voice-list" role="list"></div>
+              <input id="voice-file-picker" type="file" accept="audio/*" hidden />
+              <p id="voice-note" class="hint" role="status"></p>
+            </div>
           </section>
         </div>
       </aside>
