@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
-    <script type="module" crossorigin src="./assets/hero-GWF5jjvJ.js"></script>
+    <script type="module" crossorigin src="./assets/hero-DU9JE21k.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rotatePrompt-Bj4kwc-g.js">
-    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-D9aHDBp5.js">
+    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-6j_0JLZB.js">
     <link rel="stylesheet" crossorigin href="./assets/rotatePrompt-BwEJUL9l.css">
-    <link rel="stylesheet" crossorigin href="./assets/hero-DgxgKOk0.css">
+    <link rel="stylesheet" crossorigin href="./assets/hero-549giu0q.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -40,7 +40,15 @@
           </div>
         </div>
         <div id="mfd-right" class="mfd-column"></div>
+        <!-- 意念視窗：只在武器組顯示且操作中出現，位置由 mindPanel.ts 計算 -->
+        <div id="hud-mind" class="hud-mind" role="status" hidden>
+          <div class="mind-phrase"></div>
+          <div class="mind-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mind-status"></div>
+        </div>
       </div>
+      <!-- 武器組的空中目標框 -->
+      <div id="hud-targets" class="hud-targets"></div>
       <!-- 正投影參考插圖半透明疊圖層（獨立於 WebGL Canvas，可調透明度與比例微調） -->
       <img id="ref-overlay" alt="參考插圖疊圖" />
       <!-- 左上角標題列（電影原著標題與實機版副標題，品牌 Logo 已統一置於外殼頂部列） -->
@@ -207,7 +215,7 @@
               <span><kbd>↑↓</kbd> Pitch</span>
               <span><kbd>←→</kbd> Roll</span>
               <span><kbd>Z/X</kbd> Yaw</span>
-              <span><kbd>Shift/Ctrl/滾輪</kbd> 油門</span>
+              <span><kbd>右 Shift/右 Ctrl/滾輪</kbd> 油門</span>
               <span><kbd>Space</kbd> 後燃</span>
               <span><kbd>M</kbd> 馬赫循環</span>
               <span><kbd>V</kbd> 視角</span>
@@ -215,7 +223,8 @@
               <span><kbd>H</kbd> 收合側欄</span>
               <span><kbd>A</kbd> 自動導航</span>
               <span><kbd>N/Shift+N</kbd> 導航點</span>
-              <span><kbd>T</kbd> 鎖定目標</span>
+              <span><kbd>左 Ctrl</kbd> 鎖定／按住發射</span>
+              <span><kbd>Q</kbd> 換武器</span>
               <span><kbd>G/F/B/W</kbd> 機構/煞車</span>
             </div>
             <div class="rig-action-row">
@@ -497,5 +506,10 @@
         <p id="loading-text">正在載入 firefox_high.glb（88.8k tris + PBR 貼圖）…</p>
       </div>
     </div>
+    <dialog id="pause-dialog" class="pause-dialog" aria-labelledby="pause-title">
+      <h2 id="pause-title">遊戲暫停</h2>
+      <p>按 <kbd>Esc</kbd> 或下方按鈕繼續</p>
+      <button type="button" id="btn-resume" autofocus>繼續</button>
+    </dialog>
   </body>
 </html>
