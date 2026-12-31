@@ -5,22 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 套件版 (FF_Kit)</title>
-    <script type="module" crossorigin src="./assets/kit-C0-87iuW.js"></script>
+    <script type="module" crossorigin src="./assets/kit-JOImM26M.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rotatePrompt-Bj4kwc-g.js">
-    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-6j_0JLZB.js">
+    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-DlyHhguJ.js">
     <link rel="stylesheet" crossorigin href="./assets/rotatePrompt-BwEJUL9l.css">
-    <link rel="stylesheet" crossorigin href="./assets/kit-M-SYYYDD.css">
+    <link rel="stylesheet" crossorigin href="./assets/kit-CDwp26fM.css">
   </head>
   <body>
-    <div id="viewport-root">
+    <div id="viewport-root" data-model="kit">
       <canvas id="gl-canvas"></canvas>
       <!-- 原始塑膠零件附圖半透明疊圖層（供零件攤平模式比對） -->
-      <img id="ref-overlay" alt="塑膠零件附圖疊圖" />
+      <img id="ref-overlay" class="kit-only" alt="塑膠零件附圖疊圖" />
 
       <!-- 左上角標題與統計（與實機版一致顯示原著電影標題，品牌 Logo 已統一置於外殼頂部列） -->
       <header class="hud-title">
         <h1>1982年6月電影 <span>火狐狸</span></h1>
-        <p class="subtitle">
+        <p id="model-subtitle" class="subtitle">
           套件版 (FF_Kit) · 33 組獨立塑膠零件 3D 拆解與組裝
         </p>
         <div class="hud-meta-row">
@@ -29,7 +29,7 @@
       </header>
 
       <!-- 點選零件檢視浮卡 -->
-      <section id="part-card" class="part-card">
+      <section id="part-card" class="part-card kit-only">
         <div class="part-card-top">
           <span id="part-card-code" class="part-card-code">A1</span>
           <button id="btn-part-close" class="icon-close" title="取消選取">
@@ -46,7 +46,7 @@
       </section>
 
       <!-- 分步組裝說明浮卡 -->
-      <section id="step-card" class="step-card">
+      <section id="step-card" class="step-card kit-only">
         <div class="step-card-head">
           <span id="step-badge" class="step-badge">STEP 1 / 8</span>
           <h3 id="step-title">主機體核心合模</h3>
@@ -72,12 +72,25 @@
           控制面板 ▾
         </button>
         <div class="panel-body">
+          <label class="select-row model-select">
+            <span>展示模型</span>
+            <select id="ctrl-model">
+              <option value="kit" selected>火狐狸套件（拆裝）</option>
+            </select>
+          </label>
           <div class="tabs">
-            <button data-tab="assembly" class="active">拆裝控制</button>
-            <button data-tab="parts">零件清冊</button>
-            <button data-tab="ref">附圖對照</button>
+            <button data-tab="model" class="showcase-only">模型說明</button>
+            <button data-tab="assembly" class="kit-only active">拆裝控制</button>
+            <button data-tab="parts" class="kit-only">零件清冊</button>
+            <button data-tab="ref" class="kit-only">附圖對照</button>
             <button data-tab="scene">場景技術</button>
           </div>
+
+          <!-- 套件以外的展示模型 -->
+          <section data-pane="model" class="pane">
+            <p id="model-desc" class="hint"></p>
+            <div id="model-summary" class="tech-summary"></div>
+          </section>
 
           <!-- 分頁 1：拆解與組裝控制 -->
           <section data-pane="assembly" class="pane active">
@@ -254,7 +267,7 @@
               <button id="btn-wireframe" class="pill">關閉</button>
             </div>
             <div class="toggle-row">
-              <label>尺寸外框標尺（18m）</label>
+              <label>尺寸外框標尺</label>
               <button id="btn-ruler" class="pill">關閉</button>
             </div>
             <label class="slider-row">
@@ -268,8 +281,8 @@
                 step="0.04"
               />
             </label>
-            <div id="tech-summary" class="tech-summary"></div>
-            <div class="node-tree-wrap">
+            <div id="tech-summary" class="tech-summary kit-only"></div>
+            <div class="node-tree-wrap kit-only">
               <div class="node-tree-title">GLB 套件零件階層</div>
               <pre id="node-tree" class="node-tree"></pre>
             </div>

@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
-    <script type="module" crossorigin src="./assets/hero-DU9JE21k.js"></script>
+    <script type="module" crossorigin src="./assets/hero-CA9cbN9y.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rotatePrompt-Bj4kwc-g.js">
-    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-6j_0JLZB.js">
+    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-DlyHhguJ.js">
     <link rel="stylesheet" crossorigin href="./assets/rotatePrompt-BwEJUL9l.css">
-    <link rel="stylesheet" crossorigin href="./assets/hero-549giu0q.css">
+    <link rel="stylesheet" crossorigin href="./assets/hero-D8YCqnqy.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -96,14 +96,14 @@
           <button type="button" role="tab" data-tab="rig" data-title="基本飛行" class="edge-tab tab-btn active" aria-selected="true">
             基本飛行
           </button>
-          <button type="button" role="tab" data-tab="scene" data-title="場景氛圍" class="edge-tab tab-btn" aria-selected="false">
-            場景氛圍
-          </button>
           <button type="button" role="tab" data-tab="route" data-title="地圖路由" class="edge-tab tab-btn" aria-selected="false">
             地圖路由
           </button>
           <button type="button" role="tab" data-tab="avionics" data-title="航電HUD" class="edge-tab tab-btn" aria-selected="false">
             航電HUD
+          </button>
+          <button type="button" role="tab" data-tab="scene" data-title="場景氛圍" class="edge-tab tab-btn" aria-selected="false">
+            場景氛圍
           </button>
           <button type="button" role="tab" data-tab="inspect" data-title="技術檢視" class="edge-tab tab-btn" aria-selected="false">
             技術檢視
@@ -169,11 +169,11 @@
                   <button id="btn-brake" class="btn-brake on" title="切換地面煞車（快捷鍵 W）：親自鎖上可原地試車；未親自鎖定時，推力桿推過紅線會自動鬆開起飛">煞車 W</button>
                 </div>
                 <div class="mach-presets" role="group" aria-label="空中馬赫巡航快選檔">
-                  <button type="button" data-mach="0.8" title="切換至空中巡航並調整油門至 Mach 0.8">M0.8</button>
-                  <button type="button" data-mach="1.0" title="調整油門至跨音速 Mach 1.0">M1</button>
-                  <button type="button" data-mach="2.0" title="開啟後燃加速至 Mach 2.0">M2</button>
-                  <button type="button" data-mach="3.0" title="開啟後燃加速至 Mach 3.0">M3</button>
-                  <button type="button" data-mach="5.0" title="全後燃極速衝刺至 Mach 5.0">M5</button>
+                  <button type="button" data-mach="0.8" title="地面：由跑道起飛加速到 Mach 0.8；空中：調整油門">M0.8</button>
+                  <button type="button" data-mach="1.0" title="地面：由跑道起飛加速到 Mach 1.0；空中：調整油門">M1</button>
+                  <button type="button" data-mach="2.0" title="地面：由跑道起飛加速到 Mach 2.0；空中：後燃加速">M2</button>
+                  <button type="button" data-mach="3.0" title="地面：由跑道起飛加速到 Mach 3.0；空中：後燃加速">M3</button>
+                  <button type="button" data-mach="5.0" title="地面：由跑道起飛加速到 Mach 5.0；空中：全後燃衝刺">M5</button>
                 </div>
               </div>
               <!-- 3. 雙發渦輪引擎 -->
@@ -202,10 +202,18 @@
                 <span>音效音量 <strong id="val-volume">72%</strong></span>
                 <input id="ctrl-volume" type="range" min="0" max="100" value="72" step="1" />
               </label>
-              <label class="slider-row" title="調整離開地面爬升至高空巡弋的飛行時間（預設 40 秒）">
-                <span><span class="label-text">離地爬升時間 <em class="en-label">Climb</em></span> <strong id="val-climb-time">40秒</strong></span>
-                <input id="ctrl-climb-time" type="range" min="10" max="180" value="40" step="5" />
-              </label>
+              <div class="clearance-control">
+                <label class="slider-row" title="離地後經過這段時間升到初始高度 12,000 m，天空變藍（預設 40 秒）">
+                  <span><span class="label-text">離地爬升時間 <em class="en-label">Climb</em></span> <strong id="val-climb-time">40秒</strong></span>
+                  <input id="ctrl-climb-time" type="range" min="10" max="180" value="40" step="5" />
+                </label>
+                <label title="高空：由初始高度升降到設定高度後，保持該高度飛行；低空：保持離地／海面高度"><input type="checkbox" class="hold-clearance" /> 空中定高</label>
+                <span class="actual-clearance">待升空</span>
+                <label class="slider-row">
+                  <span><span class="clearance-label">離地／海面</span> <strong class="clearance-value">15 m</strong></span>
+                  <input class="target-clearance" type="range" min="9" max="150" value="15" step="1" />
+                </label>
+              </div>
             </div>
             <div class="toggle-row">
               <label>三點起落架 <em class="en-label">Landing Gear · G</em></label>
@@ -365,14 +373,6 @@
               <input id="ctrl-exposure" type="range" min="0.4" max="2.4" value="1.15" step="0.05" />
             </label>
             <!-- 低空 3D 風景模式（貼海動態海浪 / 貼地雪山地形） -->
-            <div class="clearance-control">
-              <label><input type="checkbox" class="hold-clearance" /> 空中定高</label>
-              <span class="actual-clearance">待升空</span>
-              <label class="slider-row">
-                <span><span class="clearance-label">離地／海面</span> <strong>15 m</strong></span>
-                <input class="target-clearance" type="range" min="9" max="150" value="15" step="1" />
-              </label>
-            </div>
             <div class="low-alt-box">
               <div class="low-alt-title">低空 3D 風景模式 <em class="en-label">Low Altitude</em></div>
               <p class="hint">選擇貼海或貼地將自動切入空中巡航並生成無限捲動 3D 海浪／雪山地形。</p>
@@ -385,16 +385,6 @@
 
           <!-- 分頁 5：地圖路由與空戰預備 -->
           <section data-pane="route" class="pane">
-            <label class="select-row" title="可用右側數字鍵 Num1~5 快速切換戰區">
-              <span>作戰戰區 <em class="en-label">Num1-5</em></span>
-              <select id="ctrl-theater">
-                <option value="bilyarsk" selected>1. 蘇聯 Bilyarsk 基地</option>
-                <option value="arctic">2. 北極冰原／巴倫支海</option>
-                <option value="thule">3. 格陵蘭 Thule 基地</option>
-                <option value="pacific">4. 白令海峽／北太平洋</option>
-                <option value="taichung">5. 台中清泉崗基地</option>
-              </select>
-            </label>
             <p id="route-subtitle" class="hint">第一幕起飛突圍 · 烏拉爾山脈貼地雪山規避雷達（54.98°N → 64.50°N）</p>
             <div class="route-map-wrap">
               <div class="route-map-toolbar" role="group" aria-label="地圖底圖與 3D 紋理風格切換">
@@ -415,21 +405,19 @@
               <span>剩餘 <strong id="route-dist">1,058 km</strong></span>
               <span>ETA <strong id="route-eta">--</strong></span>
             </div>
-            <div class="clearance-control">
-              <label><input type="checkbox" class="hold-clearance" /> 空中定高</label>
-              <span class="actual-clearance">待升空</span>
-              <label class="slider-row">
-                <span><span class="clearance-label">離地／海面</span> <strong>15 m</strong></span>
-                <input class="target-clearance" type="range" min="9" max="150" value="15" step="1" />
-              </label>
-            </div>
+            <label class="select-row" title="選擇後立即套用該戰區環境並移到 WP-01；右側數字鍵 Num1~5 可快速切換，按目前戰區的數字則重新套用">
+              <span>作戰戰區 <em class="en-label">Num1-5</em></span>
+              <select id="ctrl-theater" data-reapply>
+                <option value="bilyarsk" selected>1. 蘇聯 Bilyarsk 基地</option>
+                <option value="arctic">2. 北極冰原／巴倫支海</option>
+                <option value="thule">3. 格陵蘭 Thule 基地</option>
+                <option value="pacific">4. 白令海峽／北太平洋</option>
+                <option value="taichung">5. 台中清泉崗基地</option>
+              </select>
+            </label>
             <div class="route-mode-row" role="group" aria-label="路由模式">
-              <button type="button" id="btn-route-auto" class="route-mode-btn auto" aria-pressed="false" title="從目前位置轉向目前導航點並自動飛完航線（快捷鍵 A；N／Shift+N 切換導航點）"><span class="route-mode-lamp" aria-hidden="true"></span>自動導航 <kbd>A</kbd></button>
+              <button type="button" id="btn-route-auto" class="route-mode-btn auto" aria-pressed="false" title="從目前位置轉向目前導航點並自動飛完航線，在地面時由 WP-01 出發（快捷鍵 A；N／Shift+N 切換導航點）"><span class="route-mode-lamp" aria-hidden="true"></span>自動導航 <kbd>A</kbd></button>
               <button type="button" id="btn-route-manual" class="route-mode-btn manual active" aria-pressed="true" title="解除自動導航，改由手動操縱"><span class="route-mode-lamp" aria-hidden="true"></span>手動路由</button>
-            </div>
-            <div class="route-action-row">
-              <button type="button" id="btn-route-clouds" class="btn-secondary" title="切入戶外空域並同步套用目前戰區的雲層主題與 3D 貼地／貼海地形">套用戰區環境</button>
-              <button type="button" id="btn-route-cruise" class="btn-secondary accent" title="從目前位置接續航線自動巡航（在地面時由 WP-01 出發）；巡航中再按一次解除">啟動航線巡航</button>
             </div>
             <div id="route-waypoints" class="waypoint-list" role="list" aria-label="航點清單"></div>
             <p class="hint">此分頁專注於航線導航與真實衛星地理路由；敵機、雷達站與船艦顯示於「航電HUD」的雷達 MFD（按鍵 3）。</p>
@@ -447,10 +435,6 @@
             </div>
             <div data-avionics-pane="mfd" class="avionics-pane">
               <div id="mfd-sets" class="mfd-sets" role="group" aria-label="MFD 配置組"></div>
-              <div class="voice-switch">
-                <button type="button" id="btn-mfd-group">一鍵群組</button>
-                <button type="button" id="btn-mfd-reset">恢復預設</button>
-              </div>
               <p id="mfd-hint" class="hint" role="status"></p>
               <div id="mfd-grid" class="mfd-grid"></div>
               <div>
@@ -461,6 +445,11 @@
                 <span><span class="label-text">MFD 底色</span> <strong id="val-mfd-glass"></strong></span>
                 <input id="ctrl-mfd-glass" type="range" step="1" />
               </label>
+              <div class="voice-switch">
+                <button type="button" id="btn-mfd-save-default">存成預設</button>
+                <button type="button" id="btn-mfd-reset">恢復預設</button>
+              </div>
+              <p id="mfd-default-note" class="hint" role="status"></p>
             </div>
             <div data-avionics-pane="voice" class="avionics-pane" hidden>
               <div class="select-row">
