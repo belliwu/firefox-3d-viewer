@@ -12,10 +12,10 @@
     <meta name="apple-mobile-web-app-title" content="Firefox" />
     <meta name="theme-color" content="#0c121c" />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸)</title>
-    <script type="module" crossorigin src="./assets/main-DzAQcstu.js"></script>
+    <script type="module" crossorigin src="./assets/main-LdX8BIAt.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rotatePrompt-Bj4kwc-g.js">
     <link rel="stylesheet" crossorigin href="./assets/rotatePrompt-BwEJUL9l.css">
-    <link rel="stylesheet" crossorigin href="./assets/main-DyQN2GR_.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-D094ohn4.css">
   </head>
   <body>
     <div class="shell-root">
@@ -65,6 +65,24 @@
         </nav>
 
         <div class="shell-actions">
+          <div id="time-controls" class="time-controls" role="group" aria-label="時間加速">
+            <button type="button" class="time-jump" data-time="slowest" aria-label="最慢倍速" title="最慢倍速" disabled>
+              <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path d="M12 2v12l-8-6zM20 2v12l-8-6z" /></svg>
+            </button>
+            <button type="button" data-time="slower" aria-label="慢一級" title="慢一級" disabled>
+              <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path d="M16 2v12l-8-6z" /></svg>
+            </button>
+            <button type="button" data-time="pause" aria-label="暫停或繼續" title="暫停或繼續" aria-pressed="false" disabled>
+              <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path d="M7 2h3.5v12H7zM13.5 2H17v12h-3.5z" /></svg>
+            </button>
+            <button type="button" data-time="faster" aria-label="快一級" title="快一級" disabled>
+              <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path d="M8 2v12l8-6z" /></svg>
+            </button>
+            <button type="button" class="time-jump" data-time="fastest" aria-label="最快倍速" title="最快倍速" disabled>
+              <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path d="M4 2v12l8-6zM12 2v12l8-6z" /></svg>
+            </button>
+            <output id="time-level">×2</output>
+          </div>
           <button type="button" id="btn-fullscreen" class="shell-fullscreen" aria-pressed="false" hidden>
             全螢幕
           </button>
@@ -85,9 +103,9 @@
         ></iframe>
       </main>
     </div>
-    <!-- iPhone／iPad 瀏覽器不讓網頁收掉網址列，只能引導改由主畫面開啟 -->
+    <!-- iPhone 與部分 iPad 瀏覽器不讓網頁收掉網址列，只能引導改由主畫面開啟 -->
     <div id="fullscreen-hint" class="fullscreen-hint" role="status" hidden>
-      <p>瀏覽器不允許網頁隱藏網址列。要真正全螢幕：按瀏覽器的「分享」→「加入主畫面」，再從主畫面的 Firefox 圖示開啟。</p>
+      <p>這個瀏覽器無法隱藏網址列。要真正全螢幕：用 Safari 開啟本站，按「分享」→「加入主畫面」，開啟「以網頁 App 開啟」，再從主畫面的 Firefox 圖示進入。</p>
       <button type="button" id="btn-fullscreen-hint-close">知道了</button>
     </div>
   </body>
