@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
     <title>MIG-31 Firefox (1982年6月電影 火狐狸) — 實機版 (FF_Hero)</title>
-    <script type="module" crossorigin src="./assets/hero-D21EStVA.js"></script>
+    <script type="module" crossorigin src="./assets/hero-Dj5Of54r.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rotatePrompt-Bj4kwc-g.js">
-    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-DlyHhguJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/rotateStandalone-BZq_LvZv.js">
     <link rel="stylesheet" crossorigin href="./assets/rotatePrompt-BwEJUL9l.css">
-    <link rel="stylesheet" crossorigin href="./assets/hero-BWpyaWgb.css">
+    <link rel="stylesheet" crossorigin href="./assets/hero-CGpeSLaL.css">
   </head>
   <body>
     <div id="viewport-root">
@@ -87,6 +87,14 @@
         <button data-view="front" data-mode="both">前視 FRONT</button>
         <button data-view="rear" data-mode="ground">後視 REAR</button>
       </nav>
+      <!-- 逃脫事件操作鍵：只在戰機停在機棚時出現 -->
+      <div id="escape-controls" class="escape-controls" role="group" aria-label="機棚操作" hidden>
+        <div class="escape-actions">
+          <button id="btn-escape-board" type="button" class="btn-secondary">爬上座艙</button>
+          <button id="btn-escape-canopy" type="button" class="btn-secondary">關閉座艙</button>
+          <button id="btn-escape-go" type="button" class="btn-secondary accent">啟動推力</button>
+        </div>
+      </div>
       <!-- 右側抽屜式可隱藏控制面板（左緣直向書籤 Tabs） -->
       <aside id="control-panel" class="panel" aria-label="控制面板">
         <nav id="panel-edge-rail" class="panel-edge-rail" role="tablist" aria-orientation="vertical" aria-label="功能分頁書籤">
@@ -101,6 +109,9 @@
           </button>
           <button type="button" role="tab" data-tab="avionics" data-title="航電HUD" class="edge-tab tab-btn" aria-selected="false">
             航電HUD
+          </button>
+          <button type="button" role="tab" data-tab="mission" data-title="劇情任務" class="edge-tab tab-btn" aria-selected="false">
+            劇情任務
           </button>
           <button type="button" role="tab" data-tab="scene" data-title="場景氛圍" class="edge-tab tab-btn" aria-selected="false">
             場景氛圍
@@ -353,6 +364,7 @@
                 <option value="thule">2. 格陵蘭 Thule 厚雲</option>
                 <option value="arctic">3. 北極極地雲海</option>
                 <option value="pacific">4. 北太平洋晴空雲海</option>
+                <option value="night">夜間（秘密基地）</option>
               </select>
             </label>
             <div class="toggle-row">
@@ -420,10 +432,22 @@
               <button type="button" id="btn-route-manual" class="route-mode-btn manual active" aria-pressed="true" title="解除自動導航，改由手動操縱"><span class="route-mode-lamp" aria-hidden="true"></span>手動路由</button>
             </div>
             <div id="route-waypoints" class="waypoint-list" role="list" aria-label="航點清單"></div>
-            <p class="hint">此分頁專注於航線導航與真實衛星地理路由；敵機、雷達站與船艦顯示於「航電HUD」的雷達 MFD（按鍵 3）。</p>
+            <p class="hint">此分頁專注於航線導航與真實衛星地理路由；敵機、雷達站與船艦顯示於「航電HUD」的雷達 MFD（按鍵 2）。</p>
           </section>
 
           <!-- 分頁 6：航電 HUD（獨立分頁） -->
+          <section data-pane="mission" class="pane">
+            <div class="mission-head">
+              <span class="mission-head-label">任務名稱</span>
+              <button id="btn-mission-editor" type="button" class="pill" disabled title="任務編輯器尚未開放">任務編輯器</button>
+            </div>
+            <ol class="mission-list">
+              <li class="mission-item" title="停在機棚 → 登機 → 鐵門開啟 → 滑行起飛 → WP-02">
+                <span class="mission-no">1</span>
+                <button id="btn-escape-enter" type="button" class="btn-secondary accent" aria-pressed="false">Bilyarsk 秘密基地（夜間逃脫）</button>
+              </li>
+            </ol>
+          </section>
           <section data-pane="avionics" class="pane">
             <div class="toggle-row">
               <label>火狐狸綠色線框 HUD</label>
